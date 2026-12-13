@@ -1,0 +1,28 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sessiyalar</title>
+<link rel="stylesheet" href="style.css"><script src="https://telegram.org/js/telegram-web-app.js"></script></head><body>
+<h1>🕐 Sessiya xaritasi</h1><div class="sub">Bozor sessiyalari sizning vaqtingizda.</div>
+<div class="card"><label>Vaqt mintaqasi</label><select id="tz"></select><div class="big" id="now" style="margin-top:10px"></div><div class="small" id="act"></div></div>
+<div class="card"><canvas id="cv" width="700" height="300"></canvas></div>
+<div class="card" id="list"></div>
+<div class="note">Soatlar standart (UTC) vaqt bo'yicha taxminiy. Yozgi/qishki vaqtga o'tishda London, Nyu-York va Sidney 1 soatga siljiydi. Brokeringiz vaqti (server time) boshqacha bo'lishi mumkin. Qaysi soatda savdo qilish kerakligi haqida maslahat emas.</div>
+<script>
+try{Telegram.WebApp.ready();Telegram.WebApp.expand()}catch(e){}
+const S=[{n:'Sidney',a:22,b:7,c:'#9b59b6'},{n:'Tokio',a:0,b:9,c:'#e67e22'},{n:'London',a:8,b:17,c:'#2f80ed'},{n:'Nyu-York',a:13,b:22,c:'#2ecc71'}];
+const zones=['Asia/Tashkent','Asia/Almaty','Europe/Moscow','Europe/Istanbul','Asia/Dubai','Europe/London','America/New_York','UTC'];
+const tz=document.getElementById('tz');zones.forEach(z=>{const o=document.createElement('option');o.value=z;o.textContent=z;tz.appendChild(o)});
+function offH(z,d){const f=new Intl.DateTimeFormat('en-US',{timeZone:z,hour12:false,year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric'}).formatToParts(d);const p={};f.forEach(x=>p[x.type]=+x.value);const l=Date.UTC(p.year,p.month-1,p.day,p.hour%24,p.minute,p.second);return (l-Math.floor(d.getTime()/1000)*1000)/3600000}
+function fmt(h){h=((h%24)+24)%24;const hh=Math.floor(h),mm=Math.round((h-hh)*60);return String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0')}
+function draw(){const z=tz.value,d=new Date(),o=offH(z,d),c=document.getElementById('cv'),g=c.getContext('2d'),W=c.width,H=c.height;g.clearRect(0,0,W,H);
+ const cs=getComputedStyle(document.body),tx=cs.color;g.font='20px sans-serif';g.fillStyle=tx;
+ const L=110,R=W-10,X=h=>L+((h%24+24)%24)/24*(R-L);
+ for(let h=0;h<=24;h+=3){g.fillStyle='#ffffff22';g.fillRect(X(h),30,1,H-40);g.fillStyle='#8a94a6';g.fillText(String(h%24).padStart(2,'0'),X(h)-10,22)}
+ S.forEach((s,i)=>{const y=45+i*58;g.fillStyle=tx;g.fillText(s.n,6,y+27);g.fillStyle=s.c+'cc';
+  const st=s.a+o,en=s.b+o+(s.b<=s.a?24:0),len=en-st;let a=((st%24)+24)%24;
+  const w=len/24*(R-L);g.fillRect(X(a),y,Math.min(w,R-X(a)),38);if(X(a)+w>R)g.fillRect(L,y,X(a)+w-R,38)});
+ const nowH=((d.getUTCHours()+d.getUTCMinutes()/60)+o)%24;g.fillStyle='#e74c3c';g.fillRect(X(nowH)-1.5,28,3,H-36);
+ document.getElementById('now').textContent='Hozir: '+fmt(nowH);
+ const u=d.getUTCHours()+d.getUTCMinutes()/60,act=S.filter(s=>s.b>s.a?(u>=s.a&&u<s.b):(u>=s.a||u<s.b)).map(s=>s.n);
+ document.getElementById('act').textContent=act.length?'Ochiq: '+act.join(' + ')+(act.length>1?' (kesishish)':''):'Hozir sessiyalar orasida (sust vaqt)';
+ document.getElementById('list').innerHTML=S.map(s=>`<div style="display:flex;justify-content:space-between;padding:4px 0"><span style="color:${s.c}">● ${s.n}</span><span>${fmt(s.a+o)} – ${fmt(s.b+o)}</span></div>`).join('')}
+tz.onchange=draw;draw();setInterval(draw,30000);
+</script></body></html>

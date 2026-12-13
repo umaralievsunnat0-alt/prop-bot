@@ -1,0 +1,37 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Simulyator</title>
+<link rel="stylesheet" href="style.css"><script src="https://telegram.org/js/telegram-web-app.js"></script></head><body>
+<h1>🧪 Simulyator</h1><div class="sub">Sizning raqamlaringiz bilan 100 ta sdelkani 2000 marta oynaydi. Natija taxminiy.</div>
+<div class="card"><div class="row"><div><label>Risk (% balansdan)</label><input id="risk" type="number" step="0.1" value="1"></div>
+<div><label>R:R (foyda / zarar)</label><input id="rr" type="number" step="0.1" value="2"></div></div>
+<div class="row"><div><label>Winrate (%)</label><input id="wr" type="number" step="1" value="40"></div>
+<div><label>Umumiy minus limiti (%)</label><input id="lim" type="number" step="0.5" value="10"></div></div>
+<label>Sdelkalar soni</label><input id="n" type="number" value="100">
+<button onclick="run()">Hisoblash</button></div>
+<div id="out"></div>
+<div class="card"><canvas id="cv" width="700" height="320"></canvas><div class="small" id="legend"></div></div>
+<div class="note">Bu oddiy tasodifiy model: har sdelka alohida va bir xil ehtimol bilan. Haqiqiy bozorda kuniga limit, slippage va psixologiya bor. Kafolat emas.</div>
+<script>
+try{Telegram.WebApp.ready();Telegram.WebApp.expand()}catch(e){}
+const $=id=>document.getElementById(id);
+function path(r,rr,w,n){let e=0,p=[0],loss=0,maxL=0,minE=0;for(let i=0;i<n;i++){if(Math.random()<w){e+=r*rr;loss=0}else{e-=r;loss++;if(loss>maxL)maxL=loss}p.push(e);if(e<minE)minE=e}return{p,maxL,minE,end:e}}
+function pct(a,q){a=a.slice().sort((x,y)=>x-y);return a[Math.min(a.length-1,Math.floor(q*a.length))]}
+function run(){
+ const r=+$('risk').value,rr=+$('rr').value,w=+$('wr').value/100,lim=+$('lim').value,n=Math.max(5,Math.min(500,+$('n').value||100));
+ if(!(r>0&&rr>0&&w>0&&w<1&&lim>0)){$('out').innerHTML='<div class="card">Raqamlarni tekshiring.</div>';return}
+ const S=2000,runs=[];for(let i=0;i<S;i++)runs.push(path(r,rr,w,n));
+ const hit=runs.filter(x=>x.minE<=-lim).length/S*100, streaks=runs.map(x=>x.maxL), ends=runs.map(x=>x.end), dds=runs.map(x=>-x.minE);
+ const exp=w*rr-(1-w), be=100/(1+rr);
+ $('out').innerHTML=`<div class="card"><div class="small">Matematik kutilma</div><div class="big" style="color:${exp>0?'var(--ok)':'var(--bad)'}">${exp>=0?'+':''}${exp.toFixed(2)}R / sdelka</div><div class="small">Muvozanat winrate: ${be.toFixed(0)}%</div></div>
+ <div class="card"><div class="small">${n} sdelkada limitga (-${lim}%) urilish ehtimoli</div><div class="big" style="color:${hit>20?'var(--bad)':hit>5?'var(--mid)':'var(--ok)'}">${hit.toFixed(0)}%</div></div>
+ <div class="card"><div class="small">Ketma-ket stoplar (eng uzun seriya)</div><div class="big">odatda ${pct(streaks,.5)} ta, ba'zan ${pct(streaks,.95)} tagacha</div><div class="small">Ya'ni ${pct(streaks,.95)} ta ketma-ket stopda ${(pct(streaks,.95)*r).toFixed(1)}% ketadi.</div></div>
+ <div class="card"><div class="small">Eng katta tushish (median / yomon 5%)</div><div class="big">-${pct(dds,.5).toFixed(1)}% / -${pct(dds,.95).toFixed(1)}%</div></div>`;
+ const c=$('cv'),g=c.getContext('2d'),W=c.width,H=c.height;g.clearRect(0,0,W,H);
+ const show=runs.slice(0,25),all=show.flatMap(x=>x.p);let mn=Math.min(-lim,...all),mx=Math.max(1,...all);
+ const X=i=>10+i/n*(W-20),Y=v=>H-10-(v-mn)/(mx-mn)*(H-20);
+ g.strokeStyle='#e74c3c';g.setLineDash([6,5]);g.beginPath();g.moveTo(0,Y(-lim));g.lineTo(W,Y(-lim));g.stroke();g.setLineDash([]);
+ g.strokeStyle='#ffffff33';g.beginPath();g.moveTo(0,Y(0));g.lineTo(W,Y(0));g.stroke();
+ show.forEach((x,k)=>{g.strokeStyle=x.minE<=-lim?'#e74c3c88':'#2f80ed66';g.lineWidth=1.5;g.beginPath();x.p.forEach((v,i)=>i?g.lineTo(X(i),Y(v)):g.moveTo(X(i),Y(v)));g.stroke()});
+ $('legend').textContent='25 ta tasodifiy yol. Qizil chiziq: minus limiti. Qizil yollar limitga urilgan.';
+}
+run();
+</script></body></html>
