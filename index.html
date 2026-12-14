@@ -1,0 +1,156 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Trader markazi</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#0d1310;--card:#151d18;--card2:#1b261f;--line:#27322b;--tx:#e7eee8;--hint:#8fa095;--ac:#3ddc97;--acink:#06150d;--bad:#f0766c;--warn:#e3a23b;--gold:#e0b84a;--r:16px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 -apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:84px}
+#app{max-width:560px;margin:0 auto;padding:14px}
+h1{font-size:21px;margin:2px 0 2px;letter-spacing:-.01em}h2{font-size:16px;margin:0 0 10px}.sub{color:var(--hint);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:12px;position:relative}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.col{display:flex;flex-direction:column;gap:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.small{font-size:12.5px;color:var(--hint)}.b{font-weight:600}
+.big{font-size:26px;font-weight:700;letter-spacing:-.02em}.g{color:var(--ac)}.r{color:var(--bad)}.y{color:var(--warn)}
+button,.btn{font:inherit;border:0;border-radius:12px;padding:11px 14px;background:var(--ac);color:var(--acink);font-weight:600;cursor:pointer;width:100%}
+button.sec{background:var(--card2);color:var(--tx);border:1px solid var(--line)}button.sm{padding:7px 12px;width:auto;font-size:13px}
+input,textarea,select{width:100%;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:10px}textarea{min-height:70px;resize:none}
+label{display:block;font-size:12.5px;color:var(--hint);margin:10px 0 4px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{padding:6px 11px;border-radius:99px;background:var(--card2);border:1px solid var(--line);font-size:13px;cursor:pointer}.chip.on{background:var(--ac);color:var(--acink);border-color:var(--ac);font-weight:600}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:#0d1310ee;backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
+.tabs div{max-width:560px;width:100%;display:flex}.tabs a{flex:1;text-align:center;padding:9px 0 8px;color:var(--hint);font-size:11.5px;cursor:pointer}.tabs a.on{color:var(--ac)}.tabs a i{display:block;font-style:normal;font-size:21px;line-height:1.1}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px;margin-bottom:12px}.seg span{flex:1;text-align:center;padding:8px;border-radius:9px;font-size:14px;cursor:pointer;color:var(--hint)}.seg span.on{background:var(--card2);color:var(--tx);font-weight:600}
+.badge{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:99px;background:linear-gradient(135deg,#e0b84a,#b8892a);color:#2a1d02;vertical-align:middle;letter-spacing:.02em}
+.lock{position:relative;overflow:hidden}.lock>.in{filter:blur(5px);opacity:.55;pointer-events:none;user-select:none}.lock>.ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:12px}
+.ring{width:108px;height:108px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--ac) calc(var(--p)*1%),var(--card2) 0)}.ring>div{width:86px;height:86px;border-radius:50%;background:var(--card);display:grid;place-items:center;text-align:center}
+.chk{display:flex;gap:11px;align-items:center;padding:11px 4px;border-bottom:1px solid var(--line);cursor:pointer}.chk:last-child{border:0}.box{width:22px;height:22px;border-radius:7px;border:2px solid var(--hint);display:grid;place-items:center;flex:none;font-size:14px}.chk.on .box{background:var(--ac);border-color:var(--ac);color:var(--acink)}.chk.on span{color:var(--hint);text-decoration:line-through}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.cal .h{text-align:center;font-size:11px;color:var(--hint);padding:2px 0}
+.day{min-height:58px;border-radius:9px;background:var(--card2);padding:4px 3px;text-align:center;font-size:11px;display:flex;flex-direction:column;gap:1px;cursor:pointer;border:1px solid transparent}
+.day b{font-size:11.5px}.day.pos{background:#16382a;border-color:#1f5a40}.day.neg{background:#3a1f1d;border-color:#5a2c29}.day.sel{outline:2px solid var(--ac)}.day.none{opacity:.5;cursor:default}.day .v{font-weight:700;font-size:11.5px}.day .p{color:var(--hint);font-size:10px}
+.lb{display:grid;grid-template-columns:26px 1fr auto;gap:10px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--line)}.lb:last-child{border:0}.lb.me{background:#3ddc9718;border-radius:10px;padding:10px}.pos1{font-size:19px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:13px;margin-bottom:10px}
+.tag{font-size:12px;padding:2px 9px;border-radius:99px;background:#f0766c22;color:var(--bad)}
+.rx{display:flex;gap:6px;margin-top:8px}.rx span{background:var(--card2);padding:5px 11px;border-radius:99px;font-size:12.5px;cursor:pointer}.rx span.on{background:#3ddc9722;color:var(--ac)}
+.sheet{position:fixed;inset:0;background:#000a;z-index:20;display:flex;align-items:flex-end;justify-content:center}.sheet>div{background:var(--card);width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:16px 16px 28px;max-height:86vh;overflow:auto}
+.bar{height:8px;border-radius:5px;background:var(--card2);overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
+.demo{background:#e3a23b22;color:var(--warn);font-size:12px;padding:7px 10px;border-radius:10px;margin-bottom:12px;text-align:center}
+.menu a{display:flex;justify-content:space-between;align-items:center;padding:13px 2px;border-bottom:1px solid var(--line);cursor:pointer}.menu a:last-child{border:0}
+.breath{width:150px;height:150px;border-radius:50%;margin:20px auto;background:radial-gradient(circle,#3ddc9788,#3ddc9722);display:grid;place-items:center;font-size:15px;transition:transform 4s ease-in-out}
+.bars{display:flex;gap:3px;align-items:flex-end;height:64px}.bars i{flex:1;background:var(--ac);border-radius:3px 3px 0 0;min-height:3px}
+</style></head><body><div id="app"></div><div class="tabs"><div id="tabs"></div></div>
+<script>
+try{Telegram.WebApp.ready();Telegram.WebApp.expand();Telegram.WebApp.setHeaderColor('#0d1310');Telegram.WebApp.setBackgroundColor('#0d1310')}catch(e){}
+const $=s=>document.querySelector(s);
+// ---------- NAMUNA MA'LUMOT (haqiqiysi serverdan keladi) ----------
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+const PAIRS=['EURUSD','XAUUSD','GBPUSD','NAS100'],MOODS=['😌','😰','😡','🥱','🤑'],RISK=250;
+const trades={};
+for(let d=1;d<=13;d++){const dt=new Date(2026,11,d);if(dt.getDay()%6==0)continue;const n=1+Math.floor(rnd()*3);trades[d]=[];
+ for(let i=0;i<n;i++){const rr=[-1,-1,-1,2,0,1.5,-1,3][Math.floor(rnd()*8)];trades[d].push({pair:PAIRS[Math.floor(rnd()*4)],side:rnd()<.5?'Buy':'Sell',r:rr,plan:rnd()<.78,mood:MOODS[Math.floor(rnd()*5)],hour:9+Math.floor(rnd()*13),why:'Support qaytdi, entry model korindi'})}}
+const DEMO={};Object.keys(trades).forEach(k=>DEMO[k]=trades[k]);
+const NOW=new Date(),MON=['Yanvar','Fevral','Mart','Aprel','May','Iyun','Iyul','Avgust','Sentabr','Oktyabr','Noyabr','Dekabr'];
+let mine=[];try{mine=JSON.parse(localStorage.getItem('mine')||'[]')}catch(e){}
+const saveMine=()=>{try{localStorage.setItem('mine',JSON.stringify(mine))}catch(e){}};
+const esc=x=>String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tip=m=>{try{Telegram.WebApp.showAlert(m)}catch(x){alert(m)}};
+function rebuild(){Object.keys(trades).forEach(k=>delete trades[k]);
+ if(mine.length){mine.forEach((t,i)=>{const dt=new Date(t.ts);if(dt.getFullYear()!=NOW.getFullYear()||dt.getMonth()!=NOW.getMonth())return;const d=dt.getDate();(trades[d]=trades[d]||[]).push(Object.assign({},t,{i,hour:dt.getHours()}))})}
+ else Object.keys(DEMO).forEach(k=>trades[k]=DEMO[k])}
+rebuild();
+const newF=()=>({pair:PAIRS[0],side:'Buy',risk:'1',r:'',why:'',link:'',mood:0,plan:true});
+const readForm=()=>{const g=id=>document.getElementById(id);if(!g('fp'))return;S.f.pair=g('fp').value;S.f.side=g('fs').value;S.f.risk=g('fk').value;S.f.r=g('fr').value;S.f.why=g('fw').value;S.f.link=g('fl').value};
+function warn(){const t=trades[NOW.getDate()]||[];let n=0;for(let i=t.length-1;i>=0;i--){if(t[i].r<0)n++;else break}
+ if(n>=3)return tip('🛑 '+n+' ta ketma-ket zarar. Bugun toxtash vaqti. Ertaga yangi kun.');
+ const ds=Object.keys(trades).map(dayR),tot=ds.reduce((a,b)=>a+b,0),best=Math.max(...ds);
+ if(ds.length>=3&&tot>0&&dayR(NOW.getDate())==best&&best/tot*100>=40)tip('📏 Bugungi kun jami foydaning '+Math.round(best/tot*100)+'% i boldi. Bugun yetarli.')}
+const S={tab:'today',premium:true,unit:'R',sel:null,checks:[true,true,false,false,false,false],nick:'Tulpor-17',public:false,jt:'lb',
+ rules:['Faqat London va NY sessiyasida','Risk har sdelkada 1% dan oshmaydi','SL har doim qoyiladi, surilmaydi','Kuniga eng kopi 3 ta sdelka','Zarardan keyin 20 daqiqa tanaffus','Muhim yangilikdan 30 daq. oldin savdo yoq'],
+ f:null,liked:{},sheet:null,ev:{lim:null,fol:null,err:'',goal:''},done:false,post:{typ:'SL ni surdim'}};
+const LB=[['Tulpor-17',92,41,1],['Burgut-08',89,38,1],['Qoplon-52',87,33,0],['Sher-31',85,29,1],['Mergan-23',83,27,0],['Siz',78,9,S.premium?1:0],['Lochin-44',74,8,0],['Bars-12',70,6,0]];
+const WALL=[{n:'Qoplon-52',t:'SL ni surdim',w:'Narx SL ga yaqinlashganda "yana bir oz kutay" deb uzoqqa surdim. Baribir tegdi, zarar ikki baravar boldi.',nx:'SL ni faqat yaqinlashtiraman, uzoqlashtirmayman.',l:48,m:23,p:0},{n:'Sher-31',t:'Yangilikda kirdim',w:'CPI ga 5 daqiqa qolganda kirdim, spred ochilib SL ga tegdi.',nx:'Muhim yangilikdan 30 daqiqa oldin savdo qilmayman.',l:31,m:40,p:1},{n:'Mergan-23',t:'Qoplab olmoqchi boldim',w:'Ikkita stopdan keyin lotni ikki baravar qildim. Kun limiti yarmi ketdi.',nx:'Zarardan keyin 20 daqiqa tanaffus.',l:62,m:51,p:1}];
+const GL=[['Prosatka','Drawdown. Hisobdan qancha minus qilish mumkinligi chegarasi.'],['Trailing','Minus chegarasi foyda bilan birga yuqoriga siljiydi va pastga qaytmaydi.'],['Consistency rule','Eng katta kunlik foyda ÷ jami foyda × 100. Firma chegarasidan oshsa, pul yecha olmaysiz.'],['Sliv','Hisobni kuydirish.'],['Entry model','Aniq bir struktura boyicha savdoga kirish.'],['Skip day','Savdo qilmaydigan kun. Nol minusdan yaxshi.'],['Overtrade','Yoq joydan entry qidirib, haddan tashqari kop sdelka ochish.'],['Tilt','Zarardan keyin jahl bilan qoplab olishga urinish.']];
+const COURSE=['Prop nima va nega kerak','Prosatka va limitlar','Risk va lot hajmi','Entry model','Trade jurnal','Trading plan va skip days','Psixologiya va overtrade'];
+// ---------- yordamchi ----------
+const dayR=d=>(trades[d]||[]).reduce((a,t)=>a+t.r,0),fmt=(r)=>S.unit=='R'?(r>0?'+':'')+r.toFixed(1)+'R':(r>=0?'+':'-')+'$'+Math.abs(Math.round(r*RISK)),
+ allT=()=>Object.values(trades).flat(),
+ score=()=>Math.round(78+S.checks.filter(Boolean).length*2);
+function lockWrap(inner,title){return S.premium?inner:`<div class="lock">${'<div class="in">'+inner+'</div>'}<div class="ov"><div class="b">💎 ${title}</div><div class="small">Premium uchun</div><button class="sm" data-a="buy">Premium olish</button></div></div>`}
+const tabs=[['today','🏠','Bugun'],['journal','📒','Jurnal'],['team','👥','Jamoa'],['me','👤','Profil']];
+function renderTabs(){$('#tabs').innerHTML=tabs.map(t=>`<a class="${S.tab==t[0]?'on':''}" data-t="${t[0]}"><i>${t[1]}</i>${t[2]}</a>`).join('')}
+// ---------- BUGUN ----------
+function vToday(){const done=S.checks.filter(Boolean).length,sc=score();
+ return `<div class="demo">Namuna ma'lumot bilan dizayn varianti</div><h1>Salom, Sunnat 👋</h1><div class="sub">Yakshanba, 13-dekabr</div><div style="height:12px"></div>
+ <div class="card row"><div class="ring" style="--p:${sc}"><div><div class="big">${sc}</div><div class="small">intizom</div></div></div>
+  <div class="col" style="flex:1"><div class="row"><span class="small">Seriya</span><span class="b">🔥 9 kun</span></div><div class="row"><span class="small">7 kun ortacha</span><span class="b">81</span></div><div class="row"><span class="small">Reytingda</span><span class="b">#6</span></div></div></div>
+ <div class="card"><div class="row" style="margin-bottom:6px"><h2 style="margin:0">☑️ Savdodan oldin</h2><span class="small">${done}/${S.rules.length}</span></div>
+  ${S.rules.map((r,i)=>`<div class="chk ${S.checks[i]?'on':''}" data-a="chk" data-i="${i}"><div class="box">${S.checks[i]?'✓':''}</div><span>${r}</span></div>`).join('')}
+  <div class="grid2" style="margin-top:10px"><button data-a="go">Kiraman</button><button class="sec" data-a="notrade">🚫 Bugun savdo yoq</button></div></div>
+ ${lockWrap(`<div class="card"><h2>🌃 Kechki xulosa</h2>${S.done?`<div class="b g">✅ Bugungi xulosa saqlandi</div>`:`
+  <label>Kunlik limit buzilmadimi?</label><div class="chips">${['Buzmadim','Buzdim'].map((x,i)=>`<span class="chip ${S.ev.lim==i?'on':''}" data-a="ev" data-k="lim" data-v="${i}">${x}</span>`).join('')}</div>
+  <label>Rejaga amal qildingizmi?</label><div class="chips">${['Ha','Qisman','Yoq'].map((x,i)=>`<span class="chip ${S.ev.fol==i?'on':''}" data-a="ev" data-k="fol" data-v="${i}">${x}</span>`).join('')}</div>
+  <label>Bugungi eng katta xato</label><input id="err" value="${S.ev.err}" placeholder="Bir gap yozing">
+  <label>Ertaga bitta maqsad</label><input id="goal" value="${S.ev.goal}" placeholder="Masalan: SL ni surmayman">
+  <button data-a="save" style="margin-top:12px">Saqlash</button>`}</div>`,'Kechki xulosa')}
+ <div class="card"><div class="row"><div><h2 style="margin:0">🎯 Jonli limit</h2><div class="small">FundedNext hisobingizni ulang</div></div><button class="sm sec" data-a="link">Ulash</button></div></div>`}
+// ---------- JURNAL ----------
+function vJournal(){const days=Object.keys(trades).map(Number),tot=days.reduce((a,d)=>a+dayR(d),0),all=allT(),wins=all.filter(t=>t.r>0).length,plan=all.filter(t=>t.plan).length;
+ let cells=['Du','Se','Ch','Pa','Ju','Sh','Ya'].map(x=>`<div class="h">${x}</div>`).join('');const first=(new Date(NOW.getFullYear(),NOW.getMonth(),1).getDay()+6)%7;for(let i=0;i<first;i++)cells+='<div></div>';
+ for(let d=1;d<=new Date(NOW.getFullYear(),NOW.getMonth()+1,0).getDate();d++){const t=trades[d];if(!t){cells+=`<div class="day none"><b>${d}</b></div>`;continue}const r=dayR(d),pl=Math.round(t.filter(x=>x.plan).length/t.length*100);
+  cells+=`<div class="day ${r>=0?'pos':'neg'} ${S.sel==d?'sel':''}" data-a="day" data-d="${d}"><b>${d}</b><span class="v ${r>=0?'g':'r'}">${fmt(r)}</span><span class="p">${t.length} sd · ${pl}%</span></div>`}
+ const hrs={};all.forEach(t=>{(hrs[t.hour]=hrs[t.hour]||[]).push(t.r)});const hv=Object.keys(hrs).sort((a,b)=>a-b).map(h=>[h,hrs[h].reduce((a,b)=>a+b,0)]);const mx=Math.max(...hv.map(x=>Math.abs(x[1])),1);
+ const mood={};all.forEach(t=>{(mood[t.mood]=mood[t.mood]||[]).push(t.r)});
+ return `<div class="row"><h1>Jurnal</h1><div class="chips"><span class="chip ${S.unit=='R'?'on':''}" data-a="unit" data-v="R">R</span><span class="chip ${S.unit=='$'?'on':''}" data-a="unit" data-v="$">$</span></div></div><div class="sub">${MON[NOW.getMonth()]} ${NOW.getFullYear()}</div>${mine.length?'':'<div class="small" style="margin-top:6px">Namuna malumot. Birinchi sdelkangizni saqlasangiz, ozingizniki chiqadi.</div>'}<div style="height:10px"></div>
+ <div class="grid2"><div class="card"><div class="small">Oy natijasi</div><div class="big ${tot>=0?'g':'r'}">${fmt(tot)}</div></div><div class="card"><div class="small">Rejaga amal qilgan</div><div class="big">${all.length?Math.round(plan/all.length*100):0}%</div></div></div>
+ <div class="card"><div class="cal">${cells}</div><div class="small" style="margin-top:8px">Katak: natija · sdelka soni · rejaga amal %</div></div>
+ <button data-a="add" style="margin-bottom:12px">➕ Yangi sdelka</button>
+ ${lockWrap(`<div class="card"><h2>⏰ Soat tahlili</h2><div class="bars">${hv.map(([h,v])=>`<i title="${h}:00" style="height:${Math.max(6,Math.abs(v)/mx*100)}%;background:${v>=0?'var(--ac)':'var(--bad)'}"></i>`).join('')}</div><div class="small" style="margin-top:6px">${hv.length?'Eng yaxshi: '+hv.sort((a,b)=>b[1]-a[1])[0][0]+':00 · eng yomon: '+hv[hv.length-1][0]+':00':'Bu oyda sdelka yoq'}</div></div>
+ <div class="card"><h2>🧠 Kayfiyat bo'yicha</h2>${Object.entries(mood).map(([m,a])=>{const s=a.reduce((x,y)=>x+y,0);return `<div class="row" style="padding:5px 0"><span>${m} <span class="small">${a.length} ta</span></span><span class="b ${s>=0?'g':'r'}">${fmt(s)}</span></div>`}).join('')}</div><div class="card"><h2>📏 Consistency</h2>${(()=>{const L=40,ds=days.map(dayR),best=Math.max(...ds),t2=ds.reduce((a,b)=>a+b,0),p=t2>0?best/t2*100:0,bad=p>L;if(ds.length<3)return '<div class="small">Hisob uchun kamida 3 kunlik sdelka kerak. Hozir: '+ds.length+' kun.</div>';return '<div class="row"><span class="small">Eng katta kun / jami foyda</span><span class="b '+(bad?'r':'g')+'">'+Math.round(p)+'% / '+L+'%</span></div><div style="height:8px;border-radius:4px;background:var(--line);margin:8px 0;overflow:hidden"><span style="display:block;height:100%;width:'+Math.min(100,p)+'%;background:'+(bad?'var(--bad)':'var(--ac)')+'"></span></div><div class="small">'+(bad?'Chegaradan oshdi. Boshqa kunlarda foyda kerak.':'Foyda kunlarga teng taqsimlangan.')+' Bot katta kundan keyin «bugun yetarli» deydi, 3 ta ketma-ket zarardan keyin esa «toxtang».</div>'})()}</div>`,'Soat, kayfiyat va consistency')}`}
+function daySheet(d){const t=trades[d]||[];return `<div class="row"><h2 style="margin:0">${d}-${MON[NOW.getMonth()].toLowerCase()}</h2><span class="b ${dayR(d)>=0?'g':'r'}">${fmt(dayR(d))}</span></div><div style="height:8px"></div>${t.map(x=>`<div class="card" style="margin-bottom:8px"><div class="row"><span class="b">${x.pair} ${x.side} ${x.mood}</span><span class="b ${x.r>=0?'g':'r'}">${fmt(x.r)}</span></div><div class="small">${x.hour}:00 · ${x.plan?'✅ rejaga amal qildi':'❌ rejadan chiqdi'}</div><div class="small">💭 ${esc(x.why)}</div>${x.i!==undefined?`<button class="sec sm" data-a="del" data-i="${x.i}" style="margin-top:8px">🗑 Ochirish</button>`:''}</div>`).join('')}<button class="sec" data-a="close">Yopish</button>`}
+function addSheet(){const f=S.f||(S.f=newF());return `<h2>➕ Yangi sdelka</h2><div class="grid2"><div><label>Juftlik</label><select id="fp">${PAIRS.map(p=>`<option ${p==f.pair?'selected':''}>${p}</option>`).join('')}</select></div><div><label>Yo'nalish</label><select id="fs"><option ${f.side=='Buy'?'selected':''}>Buy</option><option ${f.side=='Sell'?'selected':''}>Sell</option></select></div></div>
+ <div class="grid2"><div><label>Risk %</label><input id="fk" type="number" value="${esc(f.risk)}" step="0.1"></div><div><label>Natija (R)</label><input id="fr" type="text" inputmode="decimal" value="${esc(f.r)}" placeholder="masalan -1 yoki 2"></div></div>
+ <label>Kayfiyat</label><div class="chips">${MOODS.map((m,i)=>`<span class="chip ${i==f.mood?'on':''}" data-a="fmood" data-v="${i}">${m}</span>`).join('')}</div>
+ <label>Nega kirdingiz?</label><textarea id="fw" placeholder="Bir-ikki gap">${esc(f.why)}</textarea><label>Tahlil rasmi yoki TradingView havolasi</label><input id="fl" value="${esc(f.link)}" placeholder="https://www.tradingview.com/x/...">
+ <div class="chips" style="margin-top:10px"><span class="chip ${f.plan?'on':''}" data-a="fplan">${f.plan?'✅ Rejaga amal qildim':'❌ Rejadan chiqdim'}</span></div>
+ <div class="grid2" style="margin-top:14px"><button data-a="fsave">Saqlash</button><button class="sec" data-a="close">Bekor</button></div>`}
+// ---------- JAMOA ----------
+function vTeam(){const seg=`<div class="seg"><span class="${S.jt=='lb'?'on':''}" data-a="jt" data-v="lb">🏆 Reyting</span><span class="${S.jt=='wall'?'on':''}" data-a="jt" data-v="wall">🧱 Saboq devori</span></div>`;
+ if(S.jt=='lb'){return `<h1>Jamoa</h1><div class="sub">Oxirgi 7 kun · foyda emas, intizom</div><div style="height:12px"></div>${seg}<div class="card">${LB.map((x,i)=>`<div class="lb ${x[0]=='Siz'?'me':''}"><span class="${i==0?'pos1':'small'}">${i==0?'🥇':i==1?'🥈':i==2?'🥉':i+1}</span><div><span class="b">${x[0]=='Siz'?S.nick+' (siz)':x[0]}</span> ${x[3]?'<span class="badge">💎 PREMIUM</span>':''}<div class="small">ortacha ball ${x[1]}</div></div><span class="b">🔥 ${x[2]}</span></div>`).join('')}</div>
+  ${S.premium?'':'<div class="card row"><div><div class="b">Reytingda 💎 nishon</div><div class="small">Premium a\'zolar nomi yonida oltin nishon ko\'rinadi</div></div><button class="sm" data-a="buy">Olish</button></div>'}
+  <div class="small" style="text-align:center">Anonim nom bilan. Kamida 3 kun xulosa yozgan treyderlar chiqadi.</div>`}
+ return `<h1>Jamoa</h1><div class="sub">Xatolardan birga o'rganamiz. Havola va signal yoq.</div><div style="height:12px"></div>${seg}<button data-a="wnew" style="margin-bottom:12px">✍️ Saboq yozish</button>${WALL.map((p,i)=>`<div class="post"><div class="row"><span class="b">${p.n}${p.p?' <span class="badge">💎</span>':''}</span><span class="tag">${p.t}</span></div><div style="margin-top:8px">${p.w}</div><div class="small" style="margin-top:6px">💡 Keyingi safar: ${p.nx}</div><div class="rx"><span class="${S.liked[i+'a']?'on':''}" data-a="like" data-k="${i}a">💡 Foydali ${p.l+(S.liked[i+'a']?1:0)}</span><span class="${S.liked[i+'b']?'on':''}" data-a="like" data-k="${i}b">🤝 Men ham ${p.m+(S.liked[i+'b']?1:0)}</span></div></div>`).join('')}`}
+function wallSheet(){const T=['SL ni surdim','Overtrade qildim','Riskni oshirdim','Yangilikda kirdim','Qoplab olmoqchi boldim','Rejasiz kirdim','Boshqa'];return `<h2>✍️ Saboq yozish</h2><label>Xato turi</label><div class="chips">${T.map(t=>`<span class="chip ${S.post.typ==t?'on':''}" data-a="ptype" data-v="${t}">${t}</span>`).join('')}</div><label>Nima bo'ldi?</label><textarea></textarea><label>Keyingi safar nima qilasiz?</label><input><div class="small" style="margin-top:8px">Havola, @username va signal yozib bo'lmaydi. Avval admin tekshiradi.</div><div class="grid2" style="margin-top:12px"><button data-a="close">Yuborish</button><button class="sec" data-a="close">Bekor</button></div>`}
+// ---------- PROFIL ----------
+function vMe(){return `<h1>Profil</h1><div style="height:10px"></div>
+ <div class="card row"><div><div class="b" style="font-size:17px">${S.public?'Sunnat':S.nick} ${S.premium?'<span class="badge">💎 PREMIUM</span>':''}</div><div class="small">${S.public?'Ismingiz korinadi':'Anonim nom bilan korinasiz'}</div></div><button class="sm sec" data-a="pub">${S.public?'Yashirish':'Ismni korsatish'}</button></div>
+ ${S.premium?`<div class="card"><div class="row"><span class="b">💎 Premium faol</span><span class="small">24 kun qoldi</span></div><div class="bar" style="margin-top:8px"><i style="width:80%"></i></div></div>`:`<div class="card" style="border-color:#e0b84a66"><h2>💎 Premium · $5 / oy</h2><div class="small" style="line-height:1.7">✓ Kechki xulosa, intizom balli, seriya<br>✓ Cheksiz jurnal, soat va kayfiyat tahlili<br>✓ Jonli limit va ogohlantirish<br>✓ Reytingda 💎 nishon<br>✓ Yangilik eslatmasi<br>7 kun sinash mumkin</div><div class="grid2" style="margin-top:12px"><button data-a="buy">Sotib olish</button><button class="sec" data-a="buy">7 kun sinash</button></div></div>`}
+ <div class="card"><h2>📜 Sertifikatlar</h2><div class="row"><span>🏅 7 kun intizom</span><span class="small">ID K7H2M9PQ</span></div><div class="small" style="margin-top:6px">Keyingi: 14 kun · 5 kun qoldi</div></div>
+ <div class="card"><div class="row"><h2 style="margin:0">📋 Rejam</h2><button class="sm sec" data-a="edit">Tahrirlash</button></div><div class="small" style="margin-top:8px;line-height:1.7">${S.rules.map((r,i)=>`${i+1}. ${r}`).join('<br>')}</div></div>
+ <div class="card menu"><h2>Yana</h2><a data-a="open" data-v="course"><span>🎓 7 kunlik kurs</span><span class="small">2/7 ›</span></a><a data-a="open" data-v="gloss"><span>📖 Lug'at</span><span>›</span></a><a data-a="open" data-v="lot"><span>🎯 Lot kalkulyatori</span><span>›</span></a><a data-a="open" data-v="breath"><span>🫁 Nafas mashqi</span><span>›</span></a><a data-a="open" data-v="cert"><span>🧭 Qaysi shot menga mos?</span><span>›</span></a></div>
+ <div class="card"><div class="row"><span class="small">Demo: tarifni almashtirish</span><button class="sm sec" data-a="tier">${S.premium?'Tekin korinish':'Premium korinish'}</button></div></div>`}
+function openSheet(v){if(v=='course')return `<h2>🎓 7 kunlik kurs</h2>${COURSE.map((c,i)=>`<div class="row" style="padding:10px 0;border-bottom:1px solid var(--line)"><span>${i<2?'✅':i==2?'▶️':'🔒'} ${i+1}-kun · ${c}</span></div>`).join('')}<button class="sec" data-a="close" style="margin-top:12px">Yopish</button>`;
+ if(v=='gloss')return `<h2>📖 Lug'at</h2><input id="q" placeholder="Qidirish…" oninput="gq(this.value)"><div id="gl">${glHtml('')}</div><button class="sec" data-a="close" style="margin-top:12px">Yopish</button>`;
+ if(v=='lot')return `<h2>🎯 Lot kalkulyatori</h2><div class="grid2"><div><label>Balans ($)</label><input id="lb" type="number" value="50000" oninput="lc()"></div><div><label>Risk (%)</label><input id="lr" type="number" value="1" step="0.1" oninput="lc()"></div></div><label>Stop (pips)</label><input id="ls" type="number" value="20" oninput="lc()"><div class="card" style="margin-top:12px;text-align:center"><div class="small">Taxminan (EURUSD turidagi juftlik)</div><div class="big g" id="lo"></div></div><div class="small">Kontrakt qiymatini platformada tekshiring.</div><button class="sec" data-a="close" style="margin-top:12px">Yopish</button>`;
+ if(v=='breath')return `<h2>🫁 90 soniya nafas</h2><div class="breath" id="br">Nafas oling</div><div class="small" style="text-align:center">4 soniya ichkariga · 4 soniya tashqariga</div><button class="sec" data-a="close" style="margin-top:12px">Yopish</button>`;
+ return `<h2>🧭 Qaysi shot menga mos?</h2><div class="small">4 ta savol, firma emas shot turini aytadi. (Botdagi test shu yerga ko'chadi.)</div><button class="sec" data-a="close" style="margin-top:12px">Yopish</button>`}
+const glHtml=q=>GL.filter(g=>g[0].toLowerCase().includes(q.toLowerCase())).map(g=>`<div style="padding:10px 0;border-bottom:1px solid var(--line)"><div class="b">${g[0]}</div><div class="small">${g[1]}</div></div>`).join('');
+window.gq=v=>{$('#gl').innerHTML=glHtml(v)};window.lc=()=>{const b=+$('#lb').value,r=+$('#lr').value,s=+$('#ls').value;$('#lo').textContent=s>0?(Math.floor(b*r/100/(s*10)*100)/100).toFixed(2)+' lot':'-'};
+// ---------- chizish ----------
+function render(){renderTabs();$('#app').innerHTML={today:vToday,journal:vJournal,team:vTeam,me:vMe}[S.tab]();if(S.sheet){let s=document.createElement('div');s.className='sheet';s.innerHTML='<div>'+S.sheet+'</div>';document.body.appendChild(s);s.onclick=e=>{if(e.target==s){S.sheet=null;render()}};if(S.sheet.includes('id="br"')){let k=0;const b=document.getElementById('br');setInterval(()=>{k++;b.style.transform=k%2?'scale(1.35)':'scale(1)';b.textContent=k%2?'Ichkariga…':'Tashqariga…'},4000);b.style.transform='scale(1.35)';b.textContent='Ichkariga…'}if(S.sheet.includes('id="lb"'))lc()}}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-t],[data-a]');if(!t)return;if(['fmood','fplan','fsave'].includes(t.dataset.a))readForm();document.querySelectorAll('.sheet').forEach(x=>x.remove());
+ if(t.dataset.t){S.tab=t.dataset.t;S.sheet=null;return render()}const a=t.dataset.a;
+ if(a=='chk')S.checks[+t.dataset.i]=!S.checks[+t.dataset.i];
+ else if(a=='unit')S.unit=t.dataset.v;else if(a=='day')S.sheet=daySheet(+t.dataset.d),S.sel=+t.dataset.d;
+ else if(a=='add'){S.f=newF();S.sheet=addSheet()}else if(a=='close')S.sheet=null;else if(a=='fmood'){S.f.mood=+t.dataset.v;S.sheet=addSheet()}else if(a=='fplan'){S.f.plan=!S.f.plan;S.sheet=addSheet()}
+ else if(a=='fsave'){const r=parseFloat(String(S.f.r).replace(',','.'));if(isNaN(r)){tip('Natijani (R) yozing, masalan -1 yoki 2');S.sheet=addSheet();return render()}
+  mine.push({ts:Date.now(),pair:S.f.pair,side:S.f.side,r,risk:+S.f.risk||1,plan:S.f.plan,mood:MOODS[S.f.mood],why:S.f.why,link:S.f.link});saveMine();rebuild();S.sheet=null;render();warn();return}
+ else if(a=='del'){mine.splice(+t.dataset.i,1);saveMine();rebuild();S.sheet=null}
+else if(a=='jt')S.jt=t.dataset.v;
+ else if(a=='wnew')S.sheet=wallSheet();else if(a=='ptype'){S.post.typ=t.dataset.v;S.sheet=wallSheet()}
+ else if(a=='like')S.liked[t.dataset.k]=!S.liked[t.dataset.k];
+ else if(a=='pub')S.public=!S.public;else if(a=='tier'){S.premium=!S.premium;LB[5][3]=S.premium?1:0}
+ else if(a=='open')S.sheet=openSheet(t.dataset.v);
+ else if(a=='ev'){S.ev[t.dataset.k]=+t.dataset.v;S.ev.err=$('#err')?$('#err').value:'';S.ev.goal=$('#goal')?$('#goal').value:''}
+ else if(a=='save'){S.done=true}
+ else if(a=='buy'||a=='link'||a=='go'||a=='notrade'||a=='edit'){const m={buy:'Premium olish botda: to\'lov kartasi orqali.',link:'FundedNext ulash: server tayyor bolgach.',go:'Rejangizga amal qiling. Omad!',notrade:'Yaxshi qaror. Nol minusdan yaxshi.',edit:'Reja tahriri botda va shu yerda bolad.'}[a];try{Telegram.WebApp.showAlert(m)}catch(x){alert(m)}return}
+ render()});
+render();
+</script></body></html>
