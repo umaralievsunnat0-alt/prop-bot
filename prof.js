@@ -3,12 +3,12 @@
 
 /* ---------- animatsiyali emoji (Google Noto, CC BY 4.0) ---------- */
 const NOTO = { '🎯': '1f3af', '📈': '1f4c8', '🧠': '1f9e0', '⚡': '26a1', '🌙': '1f319', '⭐': '2b50', '🦅': '1f985', '🐺': '1f43a', '🐉': '1f409', '👑': '1f451', '💎': '1f48e', '🔥': '1f525', '🦁': '1f981', '🚀': '1f680', '🏆': '1f3c6', '💰': '1f4b0', '🐂': '1f402', '🦄': '1f984' };
-const AS = 'assets/';
+const AS = '';
 const STK = 'bull bear wolf dragon lion eagle tiger rocket trophy crown diamond coin_pile treasure_chest shield sword candles money_bag hourglass target phoenix shark fox owl knight_helmet crystal_ball key gauntlet medal lightning skull'.split(' ');
 const STFREE = ['st:bull', 'st:bear', 'st:rocket', 'st:trophy'];
 const isSt = v => typeof v == 'string' && v.indexOf('st:') == 0;
 function aem(ch, px, anim) {
-  if (isSt(ch)) return `<img class="stk" width="${px}" height="${px}" alt="" loading="lazy" decoding="async" src="${AS}stickers/sticker_${ch.slice(3)}_256.webp">`;
+  if (isSt(ch)) return `<img class="stk" width="${px}" height="${px}" alt="" loading="lazy" decoding="async" src="${AS}sticker_${ch.slice(3)}_256.webp">`;
   const c = NOTO[ch];
   if (!c || !anim) return `<span style="font-size:${Math.round(px * .82)}px;line-height:1">${ch}</span>`;
   return `<img class="aem" width="${px}" height="${px}" alt="${ch}" src="https://fonts.gstatic.com/s/e/notoemoji/latest/${c}/512.webp" onerror="this.replaceWith(document.createTextNode(this.alt))">`;
@@ -27,7 +27,7 @@ const BG = [
   { id: 'i7', n: 'Arena', t: 'prem', cls: 'bg-img', img: 'bg_arena' }, { id: 'i8', n: 'Saturn', t: 'prem', cls: 'bg-img', img: 'bg_galaxy_saturn' },
   { id: 'i9', n: 'Shimol shu\'lasi', t: 'prem', cls: 'bg-img', img: 'bg_aurora_peaks' }, { id: 'i10', n: 'Kristall g\'or', t: 'prem', cls: 'bg-img', img: 'bg_crystal_cave' }
 ];
-const bgStyle = (b, anim) => b.img ? ` style="background-image:url(${AS}backgrounds/${b.img}_${anim && !S.rm ? 'anim_360' : '600'}.webp)"` : '';
+const bgStyle = (b, anim) => b.img ? ` style="background-image:url(${AS}${b.img}_${anim && !S.rm ? 'anim_360' : '600'}.webp)"` : '';
 const FR = [
   { id: 'f0', n: "Yo'q", t: 'free', cls: '' }, { id: 'f1', n: 'Oddiy', t: 'free', cls: 'fr-thin' }, { id: 'f2', n: 'Shine', t: 'streak', k: 7, cls: 'fr-shine' },
   { id: 'f3', n: 'Beam', t: 'prem', cls: 'fr-beam' }, { id: 'f4', n: 'Neon', t: 'prem', cls: 'fr-neon' }, { id: 'f5', n: 'Oltin', t: 'prem', cls: 'fr-gold' }
@@ -101,12 +101,12 @@ const RKX = [0, 100, 300, 700, 1300, 2200, 3500, 5200, 7500, 10500];
 const myXP = () => { try { return mine.length * 10 + BD.filter(bdOK).length * 40 + Math.min(streak(), 100) * 5 } catch (e) { return 0 } };
 const rkOf = xp => { let l = 1; RKX.forEach((x, i) => { if (xp >= x) l = i + 1 }); return l };
 const rankLvl = () => rkOf(myXP());
-const rkImg = (l, px, s) => `<img class="rki" width="${px}" height="${px}" alt="" loading="lazy" decoding="async" src="${AS}ranks/${RKF[l - 1]}_${s || (px > 64 ? 512 : 256)}.webp">`;
+const rkImg = (l, px, s) => `<img class="rki" width="${px}" height="${px}" alt="" loading="lazy" decoding="async" src="${AS}${RKF[l - 1]}_${s || (px > 64 ? 512 : 256)}.webp">`;
 const bdOK = b => { try { return !!b.f() } catch (e) { return false } };
 function badge(b, o) {
   o = o || {}; const on = o.on !== undefined ? o.on : bdOK(b);
   const px = o.b || 64;
-  return `<div class="bd t-${b.tier} ${on ? '' : 'off'}" style="--b:${px}px" ${o.tilt ? 'data-tilt="14"' : ''}><img class="bdi" src="${AS}badges/badge_${b.id}_${px > 96 ? 512 : 256}.webp" alt="" loading="lazy" decoding="async" draggable="false">${on ? '' : '<em class="lk">🔒</em>'}</div>`;
+  return `<div class="bd t-${b.tier} ${on ? '' : 'off'}" style="--b:${px}px" ${o.tilt ? 'data-tilt="14"' : ''}><img class="bdi" src="${AS}badge_${b.id}_${px > 96 ? 512 : 256}.webp" alt="" loading="lazy" decoding="async" draggable="false">${on ? '' : '<em class="lk">🔒</em>'}</div>`;
 }
 
 /* ---------- ochish shartlari ---------- */
@@ -152,7 +152,7 @@ function avatar(p, size, who) {
   const inner = who.photo ? `<img src="${esc(who.photo)}" alt="">` : who.letter ? `<b>${esc(who.letter)}</b>` : aem(p.sym, Math.round(size * .55), S.premium);
   if (d.fi) {
     const c = FRM[d.fi] || [.5, .5, .19], F = 1.85, w = F * size, inner = Math.round(c[2] * 2 * w);
-    return `<div class="av fri" style="--s:${size}px"><div class="av-in" style="inset:auto;width:${inner}px;height:${inner}px;left:${((c[0] - .5) * w + size / 2 - inner / 2).toFixed(1)}px;top:${((c[1] - .5) * w + size / 2 - inner / 2).toFixed(1)}px">${inner0(p, size, who, inner)}</div><img class="frm" alt="" loading="lazy" decoding="async" src="${AS}frames/${d.fi}_512.webp" style="width:${w.toFixed(1)}px;height:${w.toFixed(1)}px;left:${((size - w) / 2).toFixed(1)}px;top:${((size - w) / 2).toFixed(1)}px"></div>`;
+    return `<div class="av fri" style="--s:${size}px"><div class="av-in" style="inset:auto;width:${inner}px;height:${inner}px;left:${((c[0] - .5) * w + size / 2 - inner / 2).toFixed(1)}px;top:${((c[1] - .5) * w + size / 2 - inner / 2).toFixed(1)}px">${inner0(p, size, who, inner)}</div><img class="frm" alt="" loading="lazy" decoding="async" src="${AS}${d.fi}_512.webp" style="width:${w.toFixed(1)}px;height:${w.toFixed(1)}px;left:${((size - w) / 2).toFixed(1)}px;top:${((size - w) / 2).toFixed(1)}px"></div>`;
   }
   const extra = { d3: '<i class="orb"><u></u><u></u><u></u></i>', d7: '<i class="orb g"><u></u><u></u></i>', d4: '<i class="fl"><u></u><u></u><u></u></i>', d5: '<i class="sn"><u>✦</u><u>✧</u><u>✦</u><u>✧</u></i>', d6: laurel() }[d.id] || '';
   return `<div class="av ${d.cls}" style="--s:${size}px"><div class="av-in">${inner}</div>${extra}</div>`;
@@ -182,7 +182,7 @@ function tile(k, it, sel) {
   if (k == 'bg') vis = miniBg(it);
   else if (k == 'fr') vis = `<div class="pc mini ${it.cls}"><div class="bgl bg-night"></div></div>`;
   else if (k == 'dc') vis = avatar(Object.assign({}, S.prof, { dc: it.id }), 40, { photo: '', letter: '', name: '' });
-  else if (k == 'ef') vis = it.fx ? `<img class="fxt" alt="" loading="lazy" src="${AS}effects/${it.fx}_t.webp">` : `<div style="font-size:26px">${it.ic}</div>`;
+  else if (k == 'ef') vis = it.fx ? `<img class="fxt" alt="" loading="lazy" src="${AS}${it.fx}_t.webp">` : `<div style="font-size:26px">${it.ic}</div>`;
   else if (k == 'nm') vis = `<div class="nm ${it.cls}" style="font-weight:700;font-size:16px">Treyder</div>`;
   return `<div class="tile ${sel ? 'on' : ''}" data-a="pset" data-k="${k}" data-v="${it.id}">${vis}<span class="nmx">${it.n}</span>${why ? `<span class="why">${why}</span>` : ''}${ok ? '' : '<span class="lock">🔒</span>'}</div>`;
 }
@@ -226,7 +226,7 @@ function vTeam() {
   const who = e => ({ name: e.n, photo: '', letter: '' });
   const sc = (e, big) => `<span class="sc" data-tick="${e[f[2]]}" data-dec="${mode == 'd' ? 0 : 1}" data-fmt="${f[1]}">0</span>`;
   const pod = (e, i) => pcard({ raw: 1, p: e, who: who(e), cls: i == 0 ? 'first' : '', tilt: true, sa: true, size: i == 0 ? 72 : 58,
-    lead: '', trail: '' }).replace('<div class="pc-t">', `<div class="pc-t">${i == 0 ? '<img class="crown" src="badges/crown.png" alt="">' : `<img class="medal" src="badges/${i == 1 ? '2nd' : '3rd'}_place_medal.png" alt="">`}`).replace(/<\/div><\/div>$/, `${sc(e)}</div></div>`);
+    lead: '', trail: '' }).replace('<div class="pc-t">', `<div class="pc-t">${i == 0 ? '<img class="crown" src="crown.png" alt="">' : `<img class="medal" src="${i == 1 ? '2nd' : '3rd'}_place_medal.png" alt="">`}`).replace(/<\/div><\/div>$/, `${sc(e)}</div></div>`);
   const podH = `<div class="pod">${[1, 0, 2].map(i => pod(L[i], i)).join('')}</div>`;
   const rows = L.slice(3).map((e, i) => `<div class="lr" style="--i:${i}">${pcard({ raw: 1, p: e, who: who(e), sm: 1, canvas: false, sa: false, tilt: false, lead: `<span class="rk">${i + 4}</span>`, trail: sc(e) })}</div>`).join('');
   const me = `<div class="lr me-row" style="--i:${L.length}">${pcard({ sm: 1, canvas: false, sa: false, tilt: false, lead: '<span class="rk">—</span>', trail: '<span class="small" style="color:#fffc">sizning o\'rningiz</span>' })}</div>`;
@@ -259,7 +259,7 @@ const CREDITS = `<div class="credit">Dizayn g'oyalari: Aceternity UI va Magic UI
 function playFx(host, e) {
   if (!host || !e || S.rm) return;
   if (e.kind != 'img') return FX.burst(host, e.kind);
-  const im = document.createElement('img'); im.className = 'fximg'; im.alt = ''; im.src = AS + 'effects/' + e.fx + '_anim_200.webp?' + Date.now();
+  const im = document.createElement('img'); im.className = 'fximg'; im.alt = ''; im.src = AS + e.fx + '_anim_200.webp?' + Date.now();
   host.appendChild(im); setTimeout(() => im.remove(), 2800);
 }
 function fxAfter() {
