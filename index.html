@@ -39,7 +39,7 @@ label{display:block;font-size:12.5px;color:var(--hint);margin:10px 0 4px}
 .breath{width:150px;height:150px;border-radius:50%;margin:20px auto;background:radial-gradient(circle,#3ddc9788,#3ddc9722);display:grid;place-items:center;font-size:15px;transition:transform 4s ease-in-out}
 .bars{display:flex;gap:3px;align-items:flex-end;height:64px}.bars i{flex:1;background:var(--ac);border-radius:3px 3px 0 0;min-height:3px}
 
-</style><link rel="stylesheet" href="fx.css"><script src="https://cdn.jsdelivr.net/npm/@twemoji/api@15.1.0/dist/twemoji.min.js" defer></script><script src="fx.js"></script><script src="prof.js"></script></head><body><div id="app"></div><div class="tabs"><div id="tabs"></div></div>
+</style><link rel="stylesheet" href="fx.css?v=4"><script src="https://cdn.jsdelivr.net/npm/@twemoji/api@15.1.0/dist/twemoji.min.js" defer></script><script src="fx.js?v=4"></script><script src="prof.js?v=4"></script></head><body><div id="app"></div><div class="tabs"><div id="tabs"></div></div>
 <script>
 try{Telegram.WebApp.ready();Telegram.WebApp.expand();Telegram.WebApp.setHeaderColor('#0d1310');Telegram.WebApp.setBackgroundColor('#0d1310')}catch(e){}
 const $=s=>document.querySelector(s);
@@ -157,6 +157,7 @@ function wallSheet(){const T=['SL ni surdim','Overtrade qildim','Riskni oshirdim
 function vMe(){return `<h1>Profil</h1><div style="height:10px"></div>
  <div class="card row"><div><div class="b" style="font-size:17px">${S.public?esc(TGU.first_name||'Treyder'):S.nick} ${S.premium?'<span class="badge">💎 PREMIUM</span>':''}</div><div class="small">${S.public?'Ismingiz korinadi':'Anonim nom bilan korinasiz'}</div></div><button class="sm sec" data-a="pub">${S.public?'Yashirish':'Ismni korsatish'}</button></div>
  <div class="card"><h2 style="margin:0 0 10px">🎨 Mening profilim</h2>${profHead()}<div class="small">Reytingda nomingiz shu fon, ramka va nishonlar bilan ko'rinadi.</div></div>
+ ${rankCard()}
  ${badgeCollection()}
  ${S.premium?`<div class="card"><div class="row"><span class="b">💎 Premium ko'rinishi yoqilgan</span></div><div class="small" style="margin-top:4px">Haqiqiy obuna holati botda: /premium</div></div>`:`<div class="card" style="border-color:#e0b84a66"><h2>💎 Premium · $5 / oy</h2><div class="small" style="line-height:1.7">✓ Kechki xulosa, intizom balli, seriya<br>✓ Cheksiz jurnal, soat va kayfiyat tahlili<br>✓ Jonli limit va ogohlantirish<br>✓ Reytingda 💎 nishon<br>✓ Yangilik eslatmasi<br>7 kun sinash mumkin</div><div class="grid2" style="margin-top:12px"><button data-a="buy">Sotib olish</button><button class="sec" data-a="buy">7 kun sinash</button></div></div>`}
  
