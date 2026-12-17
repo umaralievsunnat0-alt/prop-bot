@@ -239,3 +239,62 @@ img.fximg { position: absolute; left: 50%; top: 50%; width: 130%; max-width: 380
 @keyframes fxfade { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.7) } 15% { opacity: 1 } 70% { opacity: 1 } 100% { opacity: 0; transform: translate(-50%, -50%) scale(1.15) } }
 img.fxt { width: 46px; height: 46px; object-fit: contain }
 .pc .tt { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 4px } .pc .tt .pill { margin-top: 0 }
+
+/* ---------- ISM USLUBLARI (v5) ---------- */
+@keyframes nmflow { to { background-position: 200% 50% } }
+@keyframes nmflick { 0%,100%{opacity:1} 90%{opacity:1} 92%{opacity:.55} 94%{opacity:1} 96%{opacity:.7} 98%{opacity:1} }
+@keyframes nmfire { 0%,100%{filter:drop-shadow(0 0 5px #ff6a00) drop-shadow(0 -2px 8px #ff3d0088)} 50%{filter:drop-shadow(0 0 9px #ffb13c) drop-shadow(0 -3px 12px #ff5a1faa)} }
+.nm[class*="n-"] > span:first-child { background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; position: relative; letter-spacing: .2px }
+.n-gold > span:first-child { background-image: linear-gradient(100deg, #8a5a08, #ffe9a0 20%, #c9962a 38%, #fff6d0 50%, #b07a12 66%, #ffe08a 84%, #8a5a08); animation: nmflow 4.5s linear infinite; filter: drop-shadow(0 1px 0 #3a2504) drop-shadow(0 0 7px #e0b84a77) }
+.n-ice > span:first-child { background-image: linear-gradient(100deg, #9fdcff, #ffffff 25%, #5cc3ff 50%, #e8fbff 75%, #9fdcff); animation: nmflow 5s linear infinite; filter: drop-shadow(0 0 6px #7de3ffaa) }
+.n-ice > span:first-child::after { content: '✧'; position: absolute; right: -11px; top: -5px; font-size: 11px; -webkit-text-fill-color: #e8fbff; color: #e8fbff; animation: twinkle 2s ease-in-out infinite }
+.n-fire > span:first-child { background-image: linear-gradient(0deg, #ff3d00, #ff9a1f 45%, #fff3b0 90%); background-size: 100% 100%; animation: nmfire 1.6s ease-in-out infinite }
+.n-volt > span:first-child { background-image: linear-gradient(100deg, #7aa2ff, #c084fc 25%, #ffffff 50%, #a45bff 75%, #7aa2ff); animation: nmflow 3.2s linear infinite; filter: drop-shadow(0 0 7px #a45bffcc) }
+.n-crys > span:first-child { background-image: linear-gradient(100deg, #aef2ff, #ffb8f0 20%, #b8ffd9 40%, #fff2b0 60%, #c9b8ff 80%, #aef2ff); animation: nmflow 6s linear infinite; filter: drop-shadow(0 0 5px #ffffff88) }
+.n-gal > span:first-child { background-image: linear-gradient(100deg, #5b3bff, #38bdf8 22%, #f0abfc 45%, #ffffff 55%, #8b5cf6 78%, #5b3bff); animation: nmflow 5s linear infinite; filter: drop-shadow(0 0 7px #6d5cff99) }
+.n-gal > span:first-child::before { content: '✦'; position: absolute; left: -11px; top: -4px; font-size: 10px; -webkit-text-fill-color: #fff; color: #fff; animation: twinkle 2.4s ease-in-out infinite }
+.n-king > span:first-child { background-image: linear-gradient(100deg, #a8780f, #fff1b0 22%, #f5c542 40%, #fff 52%, #d4a017 70%, #ffe27a 88%, #a8780f); animation: nmflow 3.6s linear infinite; filter: drop-shadow(0 1px 0 #3a2504) drop-shadow(0 0 9px #ffcf4a99) }
+.n-king > span:first-child::before { content: '♛'; position: absolute; left: 50%; top: -13px; transform: translateX(-50%); font-size: 13px; -webkit-text-fill-color: #ffd84a; color: #ffd84a; filter: drop-shadow(0 0 5px #ffb800) }
+.nm.n-king { margin-top: 10px }
+.nm.n-neon > span:first-child { background: none; -webkit-text-fill-color: #fff; color: #fff; text-shadow: 0 0 3px #fff, 0 0 9px #ff2bd6, 0 0 20px #00f0ff, 0 0 34px #00f0ff88; animation: nmflick 5s infinite }
+.rm .n-gold > span, .rm .n-ice > span, .rm .n-volt > span, .rm .n-crys > span, .rm .n-gal > span, .rm .n-king > span { animation: none !important }
+
+/* ---------- KARTA RAMKALARI (v5) ---------- */
+.fr-royal::before, .fr-frost::before, .fr-lava::before, .fr-storm::before, .fr-aur::before, .fr-drag::before { content: ''; position: absolute; inset: 0; z-index: 7; pointer-events: none; border-radius: inherit; padding: 3px;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; background-size: 300% 300% }
+.pc .frc { position: absolute; inset: 0; z-index: 7; pointer-events: none; border-radius: inherit }
+.pc .frc::before { content: ''; position: absolute; inset: 6px; border-radius: 15px; border: 1px solid var(--fi, transparent); opacity: .55 }
+.pc .frc b { position: absolute; width: 28px; height: 28px; background: var(--orn) no-repeat center / contain; filter: drop-shadow(0 0 4px var(--fg, #0000)) }
+.pc .frc b:nth-child(1) { left: 1px; top: 1px } .pc .frc b:nth-child(2) { right: 1px; top: 1px; transform: scaleX(-1) }
+.pc .frc b:nth-child(3) { left: 1px; bottom: 1px; transform: scaleY(-1) } .pc .frc b:nth-child(4) { right: 1px; bottom: 1px; transform: scale(-1) }
+.pc.sm .frc b { width: 18px; height: 18px } .pc.mini .frc b { width: 14px; height: 14px } .pc.mini .frc::before { inset: 3px; border-radius: 9px }
+.fr-royal { --fi: #ffe9a0; --fg: #e0b84a; box-shadow: 0 0 18px #e0b84a44; --orn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 30V11Q2 2 11 2H30' fill='none' stroke='%23ffe9a0' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M7 30V14Q7 7 14 7H30' fill='none' stroke='%23c9962a' stroke-width='1.2' stroke-linecap='round'/%3E%3Cpath d='M13 11l3.2 3.2-3.2 3.2-3.2-3.2z' fill='%23ffe9a0'/%3E%3C/svg%3E") }
+.fr-royal::before { background-image: linear-gradient(115deg, #7a5a10, #ffe9a0, #c9962a, #fff6d0, #8a5a08, #ffe27a); animation: bgflow 6s ease infinite }
+.fr-frost { --fi: #bfeaff; --fg: #7de3ff; box-shadow: 0 0 20px #7de3ff44; --orn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 30V11Q2 2 11 2H30' fill='none' stroke='%23e8fbff' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M7 30V14Q7 7 14 7H30' fill='none' stroke='%237de3ff' stroke-width='1.2' stroke-linecap='round'/%3E%3Cpath d='M13 11l3.2 3.2-3.2 3.2-3.2-3.2z' fill='%23bfeaff'/%3E%3C/svg%3E") }
+.fr-frost::before { background-image: linear-gradient(135deg, #ffffff, #7de3ff, #2a6fd6, #e8fbff, #5cc3ff); animation: bgflow 5s ease infinite }
+.fr-lava { --fi: #ffb13c; --fg: #ff5a1f; --orn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 30V11Q2 2 11 2H30' fill='none' stroke='%23ffb13c' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M7 30V14Q7 7 14 7H30' fill='none' stroke='%23ff5a1f' stroke-width='1.2' stroke-linecap='round'/%3E%3Cpath d='M13 11l3.2 3.2-3.2 3.2-3.2-3.2z' fill='%23fff3b0'/%3E%3C/svg%3E"); animation: lavaglow 2.2s ease-in-out infinite }
+.fr-lava::before { background-image: linear-gradient(100deg, #ff3d00, #ffb13c, #fff3b0, #ff5a1f, #ff3d00); animation: bgflow 3.5s linear infinite }
+@keyframes lavaglow { 0%,100%{box-shadow:0 0 12px #ff3d0044} 50%{box-shadow:0 0 24px #ff7a1faa} }
+.fr-storm { --fi: #c084fc; --fg: #a45bff; --orn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 30V11Q2 2 11 2H30' fill='none' stroke='%23c084fc' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M7 30V14Q7 7 14 7H30' fill='none' stroke='%237aa2ff' stroke-width='1.2' stroke-linecap='round'/%3E%3Cpath d='M13 11l3.2 3.2-3.2 3.2-3.2-3.2z' fill='%23ffffff'/%3E%3C/svg%3E"); animation: stormglow 3s ease-in-out infinite }
+.fr-storm::before { background: conic-gradient(from var(--ang), #3b1d8a 0 55%, #a45bff 70%, #ffffff 80%, #7aa2ff 88%, #3b1d8a 100%); animation: angspin 3s linear infinite }
+@keyframes stormglow { 0%,100%{box-shadow:0 0 10px #7b3ff233} 50%{box-shadow:0 0 26px #a45bff99} }
+.fr-aur::before { background-image: linear-gradient(120deg, #00ffc8, #4fa3ff, #c084fc, #ff7ad9, #00ffc8); animation: bgflow 5s linear infinite }
+.fr-aur { box-shadow: 0 0 20px #4fa3ff33 }
+.fr-drag { --fi: #ff7a45; --fg: #ff4d1a; --orn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 30V11Q2 2 11 2H30' fill='none' stroke='%23ff7a45' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M7 30V14Q7 7 14 7H30' fill='none' stroke='%23c9962a' stroke-width='1.2' stroke-linecap='round'/%3E%3Cpath d='M13 11l3.2 3.2-3.2 3.2-3.2-3.2z' fill='%23ffd2a0'/%3E%3C/svg%3E"); box-shadow: 0 0 18px #c2301444 }
+.fr-drag::before { background-image: linear-gradient(115deg, #2b2f3a, #c9962a, #7a1d0c, #ff7a45, #2b2f3a); animation: bgflow 7s ease infinite }
+
+/* ---------- NISHON OYNASI (v5) ---------- */
+.sheet.pop { align-items: center; backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px) }
+.sheet.pop > div { max-width: 340px; width: calc(100% - 32px); border-radius: 26px; padding: 20px 18px 16px; border: 1px solid #ffffff22; box-shadow: 0 20px 60px #000c; animation: popIn .38s cubic-bezier(.2, 1.25, .35, 1); position: relative; overflow: hidden }
+@keyframes popIn { from { opacity: 0; transform: scale(.7) translateY(24px) } to { opacity: 1; transform: none } }
+.bpop { display: flex; flex-direction: column; align-items: center; position: relative }
+.bpg { position: absolute; top: -10px; left: 50%; width: 300px; height: 300px; margin-left: -150px; border-radius: 50%; background: radial-gradient(circle, var(--tg, #ffffff33) 0, #0000 62%); opacity: 1; animation: pulseGlow2 3s ease-in-out infinite; pointer-events: none }
+@keyframes pulseGlow2 { 0%,100%{transform:scale(.9);opacity:.7} 50%{transform:scale(1.1);opacity:1} }
+.bpb { position: relative; z-index: 1; animation: floaty 3.4s ease-in-out infinite }
+.bpop h2 { position: relative; z-index: 1 } .bpop > * { position: relative; z-index: 1 }
+.bpop .bpg { position: absolute }
+.bst { margin: 8px 0 2px; font-size: 12px; padding: 3px 12px; border-radius: 99px; background: #ffffff14 } .bst.ok { background: #3ddc9726; color: #9be7c4 }
+.bdw { display: inline-block; cursor: pointer; -webkit-tap-highlight-color: transparent }
+.bd.off { filter: grayscale(.55) brightness(.78) } .bd.off .bdi { opacity: .85 }
+/* ---------- MAXLUQLAR (v5) ---------- */
+img.crt { position: absolute; left: 0; top: 0; z-index: 4; pointer-events: none; object-fit: contain; filter: drop-shadow(0 6px 8px #000a); will-change: transform }

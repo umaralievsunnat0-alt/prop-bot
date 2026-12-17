@@ -30,8 +30,10 @@ const BG = [
 const bgStyle = (b, anim) => b.img ? ` style="background-image:url(${AS}${b.img}_${anim && !S.rm ? 'anim_360' : '600'}.webp)"` : '';
 const FR = [
   { id: 'f0', n: "Yo'q", t: 'free', cls: '' }, { id: 'f1', n: 'Oddiy', t: 'free', cls: 'fr-thin' }, { id: 'f2', n: 'Shine', t: 'streak', k: 7, cls: 'fr-shine' },
-  { id: 'f3', n: 'Beam', t: 'prem', cls: 'fr-beam' }, { id: 'f4', n: 'Neon', t: 'prem', cls: 'fr-neon' }, { id: 'f5', n: 'Oltin', t: 'prem', cls: 'fr-gold' }
+  { id: 'f3', n: 'Qirol', t: 'prem', cls: 'fr-royal', orn: 1 }, { id: 'f4', n: 'Muz', t: 'prem', cls: 'fr-frost', orn: 1 }, { id: 'f5', n: 'Lava', t: 'prem', cls: 'fr-lava', orn: 1 },
+  { id: 'f6', n: 'Chaqmoq', t: 'prem', cls: 'fr-storm', orn: 1 }, { id: 'f7', n: 'Aurora', t: 'prem', cls: 'fr-aur' }, { id: 'f8', n: 'Ajdaho', t: 'prem', cls: 'fr-drag', orn: 1 }
 ];
+const frc = f => f.orn ? '<i class="frc"><b></b><b></b><b></b><b></b></i>' : (f.cls ? '<i class="frc"></i>' : '');
 const DC = [
   { id: 'd0', n: "Yo'q", t: 'free', cls: '' }, { id: 'd1', n: 'Halqa', t: 'free', cls: 'dc-ring' }, { id: 'd2', n: 'Aylanma', t: 'trades', k: 10, cls: 'dc-spin' },
   { id: 'd3', n: 'Binafsha', t: 'prem', fi: 'frame_violet' }, { id: 'd4', n: 'Olov', t: 'prem', fi: 'frame_fire' }, { id: 'd5', n: 'Muz ajdaho', t: 'prem', fi: 'frame_ice_dragon' },
@@ -48,11 +50,13 @@ const EF = [
   { id: 'e7', n: 'Olov girdobi', t: 'prem', kind: 'img', fx: 'fx_fire_swirl' }, { id: 'e8', n: 'Kristall', t: 'prem', kind: 'img', fx: 'fx_crystal_vortex' },
   { id: 'e9', n: 'Galaktika', t: 'prem', kind: 'img', fx: 'fx_galaxy_spiral' }, { id: 'e10', n: 'Kometa', t: 'prem', kind: 'img', fx: 'fx_gold_comet' },
   { id: 'e11', n: 'Muz zarbasi', t: 'prem', kind: 'img', fx: 'fx_ice_slash' }, { id: 'e12', n: 'Yulduz nuri', t: 'prem', kind: 'img', fx: 'fx_star_burst' },
-  { id: 'e13', n: 'Binafsha', t: 'prem', kind: 'img', fx: 'fx_violet_swirl' }, { id: 'e14', n: 'Tangalar', t: 'prem', kind: 'img', fx: 'fx_gold_coin_rain' }
+  { id: 'e13', n: 'Binafsha', t: 'prem', kind: 'img', fx: 'fx_violet_swirl' }, { id: 'e14', n: 'Tangalar', t: 'prem', kind: 'img', fx: 'fx_gold_coin_rain' }, { id: 'c1', n: 'Ajdaho', t: 'prem', kind: 'crt', st: 'dragon' }, { id: 'c2', n: 'Feniks', t: 'prem', kind: 'crt', st: 'phoenix' }, { id: 'c3', n: 'Burgut', t: 'prem', kind: 'crt', st: 'eagle' }, { id: 'c4', n: 'Akula', t: 'prem', kind: 'crt', st: 'shark' }, { id: 'c5', n: "Bo'ri", t: 'prem', kind: 'crt', st: 'wolf' }, { id: 'c6', n: "Yo'lbars", t: 'prem', kind: 'crt', st: 'tiger' }, { id: 'c7', n: 'Sher', t: 'prem', kind: 'crt', st: 'lion' }, { id: 'c8', n: 'Boyqush', t: 'prem', kind: 'crt', st: 'owl' }, { id: 'c9', n: 'Tulki', t: 'prem', kind: 'crt', st: 'fox' }, { id: 'c10', n: 'Aralash', t: 'prem', kind: 'crt', st: 'rand' }
 ];
 const NM = [
-  { id: 'n0', n: 'Oddiy', t: 'free', cls: '' }, { id: 'n1', n: 'Rangli', t: 'free', cls: 'nm-color' }, { id: 'n2', n: 'Gradient', t: 'prem', cls: 'nm-grad' },
-  { id: 'n3', n: 'Yaltiroq', t: 'prem', cls: 'nm-spark' }, { id: 'n4', n: 'Neon', t: 'prem', cls: 'nm-neon' }, { id: 'n5', n: 'Oltin', t: 'prem', cls: 'nm-gold' }
+  { id: 'n0', n: 'Oddiy', t: 'free', cls: '' }, { id: 'n1', n: 'Rangli', t: 'free', cls: 'nm-color' },
+  { id: 'n2', n: 'Oltin', t: 'prem', cls: 'n-gold' }, { id: 'n3', n: 'Muz', t: 'prem', cls: 'n-ice' }, { id: 'n4', n: 'Neon', t: 'prem', cls: 'n-neon' },
+  { id: 'n5', n: 'Olov', t: 'prem', cls: 'n-fire' }, { id: 'n6', n: 'Energiya', t: 'prem', cls: 'n-volt' }, { id: 'n7', n: 'Kristal', t: 'prem', cls: 'n-crys' },
+  { id: 'n8', n: 'Galaktika', t: 'prem', cls: 'n-gal' }, { id: 'n9', n: 'Qirol', t: 'prem', cls: 'n-king' }
 ];
 const SYF = ['🎯', '📈', '🧠', '⚡', '🌙', '⭐'], SYP = ['🦅', '🐺', '🐉', '👑', '💎', '🔥', '🦁', '🚀', '🏆', '💰', '🐂', '🦄'], TTF = ['Boshlovchi', 'Intizomli', 'Sabrli'];
 const TABS = [['bg', 'Fon'], ['fr', 'Ramka'], ['dc', 'Avatar'], ['ef', 'Effekt'], ['nm', 'Ism'], ['bd', 'Nishon'], ['sy', 'Status']];
@@ -166,11 +170,11 @@ function pcard(o) {
   const p = o.raw ? raw : (o.pv ? raw : eff(raw));
   const bg = find(BG, p.bg), fr = find(FR, p.fr), nm = find(NM, p.nm), who = o.who || myWho();
   const canv = o.canvas !== false && bg.fx ? `<canvas class="fxc" data-fx="${bg.fx}"></canvas>` : '';
-  const bds = (p.bd || []).slice(0, 3).map(id => badge(find(BD, id), { b: o.sm ? 22 : 30, on: true })).join('');
+  const bds = (p.bd || []).slice(0, 3).map(id => `<span class="bdw" data-a="pbd" data-v="${id}">${badge(find(BD, id), { b: o.sm ? 24 : 34, on: true })}</span>`).join('');
   const sa = o.sa !== undefined ? o.sa : S.premium;
   const rk = o.raw ? (p.rk || 1) : rankLvl(), anim = !o.sm && !o.raw;
   const rkChip = o.sm ? '' : `<span class="pill rkp" data-a="prk">${rkImg(rk, 18, 256)}<span>${RKN[rk - 1]}</span></span>`;
-  return `<div class="pc ${fr.cls} ${o.sm ? 'sm' : ''} ${o.cls || ''}" ${o.tilt === false ? '' : 'data-tilt="7"'}><div class="bgl ${bg.cls}"${bgStyle(bg, anim)}></div>${canv}
+  return `<div class="pc ${fr.cls} ${o.sm ? 'sm' : ''} ${o.cls || ''}" ${o.tilt === false ? '' : 'data-tilt="7"'}><div class="bgl ${bg.cls}"${bgStyle(bg, anim)}></div>${canv}${frc(fr)}
   <div class="pc-in">${o.lead || ''}${avatar(p, o.size || (o.sm ? 40 : 66), who)}<div class="pc-t"><div class="nm ${nm.cls}"><span>${esc(who.name)}</span>${aem(p.sym, o.sm ? 16 : 20, sa)}${o.sm ? rkImg(rk, 18, 256) : ''}</div>${o.sm ? '' : `<div class="tt"><span class="pill">${esc(p.title || 'Treyder')}</span> ${rkChip}</div>`}${bds ? `<div class="bds">${bds}</div>` : ''}</div>${o.trail || ''}</div></div>`;
 }
 function miniBg(b) { return `<div class="pc mini"><div class="bgl ${b.cls}"${bgStyle(b, false)}></div></div>` }
@@ -180,10 +184,10 @@ function tile(k, it, sel) {
   const ok = itOK(it), why = ok ? '' : reason(it);
   let vis = '';
   if (k == 'bg') vis = miniBg(it);
-  else if (k == 'fr') vis = `<div class="pc mini ${it.cls}"><div class="bgl bg-night"></div></div>`;
+  else if (k == 'fr') vis = `<div class="pc mini ${it.cls}"><div class="bgl bg-night"></div>${frc(it)}</div>`;
   else if (k == 'dc') vis = avatar(Object.assign({}, S.prof, { dc: it.id }), 40, { photo: '', letter: '', name: '' });
-  else if (k == 'ef') vis = it.fx ? `<img class="fxt" alt="" loading="lazy" src="${AS}${it.fx}_t.webp">` : `<div style="font-size:26px">${it.ic}</div>`;
-  else if (k == 'nm') vis = `<div class="nm ${it.cls}" style="font-weight:700;font-size:16px">Treyder</div>`;
+  else if (k == 'ef') vis = it.st ? `<img class="fxt" alt="" loading="lazy" src="${AS}sticker_${it.st == 'rand' ? 'phoenix' : it.st}_256.webp">` : it.fx ? `<img class="fxt" alt="" loading="lazy" src="${AS}${it.fx}_t.webp">` : `<div style="font-size:26px">${it.ic}</div>`;
+  else if (k == 'nm') vis = `<div class="nm ${it.cls}" style="font-weight:800;font-size:17px"><span>Treyder</span></div>`;
   return `<div class="tile ${sel ? 'on' : ''}" data-a="pset" data-k="${k}" data-v="${it.id}">${vis}<span class="nmx">${it.n}</span>${why ? `<span class="why">${why}</span>` : ''}${ok ? '' : '<span class="lock">🔒</span>'}</div>`;
 }
 function profSheet() {
@@ -201,10 +205,13 @@ function profSheet() {
 }
 function badgeSheet(id) {
   const b = find(BD, id), on = bdOK(b), pr = b.p ? b.p() : null, sel = (S.prof.bd || []).includes(b.id);
-  return `<div style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:8px 0">${badge(b, { b: 150, tilt: true, on })}<h2 style="margin:6px 0 0">${b.n}</h2><span class="tier">${TIERN[b.tier]} daraja</span><div class="small" style="text-align:center;line-height:1.6">${b.d}</div>
-  ${pr ? `<div style="width:100%"><div class="row small"><span>Jarayon</span><span>${Math.min(pr[0], pr[1])} / ${pr[1]}</span></div><div class="prog"><i style="width:${Math.min(100, pr[0] / pr[1] * 100)}%"></i></div></div>` : ''}
-  ${on ? `<button data-a="pbadge2" data-v="${b.id}" style="width:100%">${sel ? 'Profildan olib tashlash' : 'Profilga qo\'yish'}</button>` : `<button class="sec" style="width:100%" data-a="close">${b.soon ? 'Tez orada' : 'Hali ochilmagan'}</button>`}
-  <button class="sec" data-a="close" style="width:100%">Yopish</button></div>`;
+  return `<div data-pop="1" class="bpop t-${b.tier}"><div class="bpg"></div><div class="bpb">${badge(b, { b: 200, tilt: true, on: true })}</div>
+  <h2 style="margin:10px 0 2px;text-align:center">${b.n}</h2><div style="text-align:center"><span class="tier">${TIERN[b.tier]} daraja</span></div>
+  <div class="bst ${on ? 'ok' : ''}">${on ? '✅ Ochilgan' : b.soon ? '⏳ Tez orada ochiladi' : '🔒 Hali ochilmagan'}</div>
+  <div class="small" style="text-align:center;line-height:1.6;margin:6px 0 8px">${b.d}</div>
+  ${pr && !on ? `<div style="width:100%"><div class="row small"><span>Jarayon</span><span>${Math.min(pr[0], pr[1])} / ${pr[1]}</span></div><div class="prog"><i style="width:${Math.min(100, pr[0] / pr[1] * 100)}%"></i></div></div>` : ''}
+  ${on ? `<button data-a="pbadge2" data-v="${b.id}" style="width:100%;margin-top:10px">${sel ? 'Profildan olib tashlash' : "Profilga qo'yish"}</button>` : `<div class="small" style="text-align:center;margin-top:8px;opacity:.8">Bu faqat ko'rinish: ochilgach profilingizda shunday turadi.</div>`}
+  <button class="sec" data-a="close" style="width:100%;margin-top:8px">Yopish</button></div>`;
 }
 function badgeCollection() {
   const n = BD.filter(bdOK).length;
@@ -256,8 +263,23 @@ function profHead() {
 const CREDITS = `<div class="credit">Dizayn g'oyalari: Aceternity UI va Magic UI (MIT) · 3D ikonkalar: Microsoft Fluent Emoji (MIT)<br>Animatsiyali emoji: Google Noto (CC BY 4.0) · Emoji: Twemoji (CC BY 4.0)</div>`;
 
 /* ---------- render dan keyin ---------- */
+const CRT = ['dragon', 'phoenix', 'eagle', 'shark', 'wolf', 'tiger', 'lion', 'owl', 'fox'];
+function swim(host, e, again) {
+  if (!host || !host.isConnected || S.rm || document.hidden) return;
+  const r = host.getBoundingClientRect(), W = r.width, H = r.height, id = e.st == 'rand' ? CRT[Math.floor(Math.random() * CRT.length)] : e.st;
+  const sz = Math.max(52, Math.min(86, H * .42)), dir = Math.random() < .5 ? 1 : -1, y0 = H * (.12 + Math.random() * .4), amp = H * (.06 + Math.random() * .08), cyc = 1 + Math.random() * 1.2, N = 24, kf = [];
+  const im = document.createElement('img'); im.className = 'crt'; im.alt = ''; im.src = AS + 'sticker_' + id + '_256.webp'; im.style.width = im.style.height = sz + 'px';
+  for (let i = 0; i <= N; i++) {
+    const t = i / N, x = dir > 0 ? -sz + (W + 2 * sz) * t : W + sz - (W + 2 * sz) * t, y = y0 + amp * Math.sin(t * Math.PI * 2 * cyc), rot = Math.cos(t * Math.PI * 2 * cyc) * 7 * dir;
+    kf.push({ transform: `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${rot.toFixed(1)}deg) scaleX(${dir > 0 ? 1 : -1})`, opacity: t < .06 ? t / .06 : t > .94 ? (1 - t) / .06 : 1, offset: t });
+  }
+  host.appendChild(im);
+  const a = im.animate(kf, { duration: 6800, easing: 'linear' });
+  a.onfinish = () => { im.remove(); if (again) setTimeout(() => swim(host, e, again - 1), 4500 + Math.random() * 3000) };
+}
 function playFx(host, e) {
   if (!host || !e || S.rm) return;
+  if (e.kind == 'crt') return swim(host, e, 3);
   if (e.kind != 'img') return FX.burst(host, e.kind);
   const im = document.createElement('img'); im.className = 'fximg'; im.alt = ''; im.src = AS + e.fx + '_anim_200.webp?' + Date.now();
   host.appendChild(im); setTimeout(() => im.remove(), 2800);
@@ -288,7 +310,7 @@ function profClick(a, t) {
   if (a == 'ptt') { S.prof.title = d.v; saveProf(); S.keep = 1; S.sheet = profSheet(); return 1 }
   if (a == 'pbadge' || a == 'pbadge2') {
     const b = find(BD, d.v);
-    if (!bdOK(b)) { tip(b.soon ? 'Bu nishon tez orada.' : 'Nishon hali ochilmagan: ' + b.d); FX.H('warn') }
+    if (!bdOK(b)) { S.sheet = badgeSheet(b.id); FX.H('warn'); return 1 }
     else { const L = S.prof.bd || (S.prof.bd = []), i = L.indexOf(b.id); if (i >= 0) L.splice(i, 1); else if (L.length < 3) L.push(b.id); else tip('Eng ko\'pi bilan 3 ta nishon.'); saveProf(); FX.H('ok') }
     if (a == 'pbadge2') S.sheet = null; else { S.keep = 1; S.sheet = profSheet() }
     return 1;
