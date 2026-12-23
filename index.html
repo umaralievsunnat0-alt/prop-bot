@@ -39,7 +39,7 @@ label{display:block;font-size:12.5px;color:var(--hint);margin:10px 0 4px}
 .breath{width:150px;height:150px;border-radius:50%;margin:20px auto;background:radial-gradient(circle,#3ddc9788,#3ddc9722);display:grid;place-items:center;font-size:15px;transition:transform 4s ease-in-out}
 .bars{display:flex;gap:3px;align-items:flex-end;height:64px}.bars i{flex:1;background:var(--ac);border-radius:3px 3px 0 0;min-height:3px}
 
-</style><link rel="stylesheet" href="fx.css?v=5"><script src="https://cdn.jsdelivr.net/npm/@twemoji/api@15.1.0/dist/twemoji.min.js" defer></script><script src="fx.js?v=5"></script><script src="prof.js?v=5"></script></head><body><div id="app"></div><div class="tabs"><div id="tabs"></div></div>
+</style><link rel="stylesheet" href="fx.css?v=9"><script src="https://cdn.jsdelivr.net/npm/@twemoji/api@15.1.0/dist/twemoji.min.js" defer></script><script src="fx.js?v=9"></script><script src="prof.js?v=9"></script></head><body><div id="app"></div><div class="tabs"><div id="tabs"></div></div>
 <script>
 try{Telegram.WebApp.ready();Telegram.WebApp.expand();Telegram.WebApp.setHeaderColor('#0d1310');Telegram.WebApp.setBackgroundColor('#0d1310')}catch(e){}
 const $=s=>document.querySelector(s);
@@ -60,7 +60,7 @@ function rebuild(){Object.keys(trades).forEach(k=>delete trades[k]);
  if(mine.length){mine.forEach((t,i)=>{const dt=new Date(t.ts);if(dt.getFullYear()!=NOW.getFullYear()||dt.getMonth()!=NOW.getMonth())return;const d=dt.getDate();(trades[d]=trades[d]||[]).push(Object.assign({},t,{i,hour:dt.getHours()}))})}
  else Object.keys(DEMO).forEach(k=>trades[k]=DEMO[k])}
 rebuild();
-const newF=()=>({pair:PAIRS[0],side:'Buy',risk:'1',out:'TP',rr:'2',why:'',link:'',mood:0,plan:!S.checks.includes(0)?!S.checks.includes(2):true});
+const newF=()=>({pair:PAIRS[0],side:'Buy',risk:'1',out:'TP',rr:'2',why:'',link:'',mood:-1,plan:!S.checks.includes(0)?!S.checks.includes(2):true});
 const RRS=['1','2','3','4'],RKS=['0.25','0.5','1','2'];
 const readForm=()=>{const g=id=>document.getElementById(id);if(!g('fp'))return;S.f.pair=g('fp').value;S.f.side=g('fs').value;const rr=g('fr').value.trim().replace(',','.'),rk=g('fk').value.trim().replace(',','.');if(rr)S.f.rr=rr;if(rk)S.f.risk=rk;S.f.why=g('fw').value;S.f.link=g('fl').value};
 function warn(){const t=trades[NOW.getDate()]||[];let n=0;for(let i=t.length-1;i>=0;i--){if(t[i].r<0)n++;else break}
@@ -174,16 +174,16 @@ window.gq=v=>{$('#gl').innerHTML=glHtml(v)};window.lc=()=>{const b=+$('#lb').val
 // ---------- chizish ----------
 function emo(){try{window.twemoji&&twemoji.parse(document.body,{folder:'svg',ext:'.svg'})}catch(e){}}
 function render(){renderTabs();$('#app').innerHTML={today:vToday,journal:vJournal,team:vTeam,me:vMe}[S.tab]();if(S.sheet){let s=document.createElement('div');s.className='sheet'+(S.sheet.includes('data-pop')?' pop':'');s.innerHTML='<div>'+S.sheet+'</div>';document.body.appendChild(s);s.onclick=e=>{if(e.target==s){S.sheet=null;render()}};if(S.sheet.includes('id="br"')){let k=0;const b=document.getElementById('br');setInterval(()=>{k++;b.style.transform=k%2?'scale(1.35)':'scale(1)';b.textContent=k%2?'Ichkariga…':'Tashqariga…'},4000);b.style.transform='scale(1.35)';b.textContent='Ichkariga…'}if(S.sheet.includes('id="lb"'))lc()};if(S.keep&&window._sc){const q=document.querySelector('.sheet>div');if(q)q.scrollTop=window._sc}S.keep=0;fxAfter()}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-t],[data-a]');if(!t)return;if(['fmood','fplan','fsave','fout','frr','frk'].includes(t.dataset.a))readForm();if(['ptab','pset','psym','ptt','psave','pbadge','pcancel'].includes(t.dataset.a))readProf();window._sc=(document.querySelector('.sheet>div')||{}).scrollTop||0;if(t.dataset.a=='rsave')window._rl=($('#rl')||{}).value;document.querySelectorAll('.sheet').forEach(x=>x.remove());
+document.addEventListener('click',e=>{const t=e.target.closest('[data-t],[data-a]');if(!t)return;if(['fmood','fplan','fsave','fout','frr','frk'].includes(t.dataset.a))readForm();if(['ptab','pset','psym','ptt','psave','pbadge','pcancel'].includes(t.dataset.a))readProf();window._sc=(document.querySelector('.sheet>div')||{}).scrollTop||0;if(t.dataset.a=='rsave')window._rl=($('#rl')||{}).value;if(['wsend','wtype','anon','isend','itag','cimg','cd','cm'].includes(t.dataset.a)&&window.readPost)readPost();document.querySelectorAll('.sheet').forEach(x=>x.remove());
  if(t.dataset.t){S.tab=t.dataset.t;S.sheet=null;render();const ap=document.getElementById('app');ap.classList.remove('fade');void ap.offsetWidth;ap.classList.add('fade');return}const a=t.dataset.a;
  if(a=='chk'){const i=+t.dataset.i,v=+t.dataset.v;S.checks[i]=S.checks[i]==v?0:v;saveChk()}
  else if(a=='unit'){S.unit=t.dataset.v;sv('unit',S.unit)}else if(a=='day')S.sheet=daySheet(+t.dataset.d),S.sel=+t.dataset.d;
  else if(a=='add'){S.f=newF();S.sheet=addSheet()}else if(a=='close')S.sheet=null;else if(a=='fout'){S.f.out=t.dataset.v;if(RRS.includes(S.f.rr))S.f.rr=S.f.out=='SL'?'1':'2';S.sheet=addSheet()}else if(a=='frr'){S.f.rr=t.dataset.v;S.sheet=addSheet()}else if(a=='frk'){S.f.risk=t.dataset.v;S.sheet=addSheet()}else if(a=='fmood'){S.f.mood=+t.dataset.v;S.sheet=addSheet()}else if(a=='fplan'){S.f.plan=!S.f.plan;S.sheet=addSheet()}
  else if(a=='fsave'){let r=0;const v=Math.abs(parseFloat(String(S.f.rr).replace(',','.')));if(S.f.out!='BE'){if(isNaN(v)||v==0){tip('Natijani (R) tanlang yoki yozing');S.sheet=addSheet();return render()}r=S.f.out=='SL'?-v:v}
-  mine.push({ts:Date.now(),pair:S.f.pair,side:S.f.side,r,out:S.f.out,risk:parseFloat(S.f.risk)||1,plan:S.f.plan,mood:MOODS[S.f.mood],why:S.f.why,link:S.f.link});saveMine();rebuild();S.sheet=null;render();warn();return}
+  mine.push({ts:Date.now(),pair:S.f.pair,side:S.f.side,r,out:S.f.out,risk:parseFloat(S.f.risk)||1,plan:S.f.plan,mood:MOODS[S.f.mood]||'',why:S.f.why,link:S.f.link});saveMine();rebuild();S.sheet=null;render();warn();return}
  else if(a=='del'){mine.splice(+t.dataset.i,1);saveMine();rebuild();S.sheet=null}
 else if(a=='jt')S.jt=t.dataset.v;
- else if(a=='wnew')S.sheet=wallSheet();else if(a=='ptype'){S.post.typ=t.dataset.v;S.sheet=wallSheet()}
+ 
  else if(a=='like')S.liked[t.dataset.k]=!S.liked[t.dataset.k];
  else if(a=='pub')S.public=!S.public;else if(a=='tier'){S.premium=!S.premium;sv('prem',S.premium)}
  else if(a=='open')S.sheet=openSheet(t.dataset.v);
