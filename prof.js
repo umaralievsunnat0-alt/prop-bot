@@ -230,34 +230,11 @@ function bdAllSheet() {
 }
 
 /* ---------- v7: Jamoa (Reyting, Goyalar, Devor, Sertifikat) ---------- */
-const SAMPLE = [
-  { n: 'Qoplon-52', sym: 'st:dragon', bg: 'i9', fr: 'f3', dc: 'd6', nm: 'n2', rk: 9, bd: ['streak30', 'gmonth', 'premium'], m: 6.4 },
-  { n: 'Sher-31', sym: 'st:lion', bg: 'i8', fr: 'f4', dc: 'd7', nm: 'n3', rk: 10, bd: ['t200', 'bestday'], m: 5.1 },
-  { n: 'Mergan-23', sym: 'st:wolf', bg: 'i2', fr: 'f5', dc: 'd4', nm: 'n4', rk: 7, bd: ['streak7', 'plan10'], m: 3.8 },
-  { n: 'Lochin-44', sym: 'st:eagle', bg: 'i3', fr: 'f1', dc: 'd5', nm: 'n5', rk: 6, bd: ['gweek'], m: 2.9 },
-  { n: 'Bars-12', sym: 'st:phoenix', bg: 'i4', fr: 'f2', dc: 'd3', nm: 'n1', rk: 4, bd: ['first'], m: 2.2 },
-  { n: 'Burgut-08', sym: 'st:tiger', bg: 'i10', fr: 'f1', dc: 'd2', nm: 'n0', rk: 3, bd: ['t50'], m: 1.7 },
-  { n: 'Kamon-19', sym: 'st:fox', bg: 'i5', fr: 'f6', dc: 'd8', nm: 'n6', rk: 5, bd: ['first', 't10'], m: 1.5 },
-  { n: 'Zulfiqor-07', sym: 'st:shark', bg: 'i6', fr: 'f7', dc: 'd9', nm: 'n7', rk: 4, bd: [], m: 1.2 },
-  { n: 'Dono-61', sym: 'st:owl', bg: 'i7', fr: 'f8', dc: 'd10', nm: 'n8', rk: 3, bd: ['t10'], m: 0.9 },
-  { n: 'Pahlavon-90', sym: 'st:bear', bg: 'i1', fr: 'f0', dc: 'd12', nm: 'n1', rk: 2, bd: [], m: 0.6 }
-];
 const POST_T = ['Discipline King', 'Sniper Elite', 'Trade Commander', 'Execution Master', 'Risk Master', 'Precision Trader', 'Strategy Master', 'Consistent Trader', 'Trade Specialist', 'Rising Trader'];
 const CMS = [['rank', '🏆 Reyting'], ['ideas', '💡 Goyalar'], ['wall', '🧱 Devor'], ['cert', '🎓 Sertifikat']];
 const WT = ['SL ni surdim', 'Overtrade qildim', 'Riskni oshirdim', 'Yangilikda kirdim', 'Qoplab olmoqchi boldim', 'Rejasiz kirdim', 'Boshqa'];
 const IT = ['Tahlil jarayoni', 'Tajriba', 'Savol'];
-const IDEAS = [
-  { n: 'Sher-31', tag: 'Tahlil jarayoni', ti: 'Savdodan oldin 3 savol', tx: 'Kirishdan oldin uchta savolga javob beraman: 1) Katta taymfreymda narx qayerda turibdi? 2) Bugun muhim yangilik bormi? 3) Entry modelim shakllandimi? Uchtasiga ham ha bolmasa kirmayman. Narx emas, jarayon muhim.', f: 57, anon: 0 },
-  { n: 'Qoplon-52', tag: 'Tajriba', ti: 'Prosatkadan keyin qanday tiklandim', tx: 'Hisob prosatkaga yaqinlashgach 3 kun savdo qilmadim va jurnalni boshidan korib chiqdim. Xatolarning yarmi bitta ekan: yangilikda kirish. Endi kalendarga qarab keyin kiraman.', f: 43, anon: 0 },
-  { n: '', tag: 'Savol', ti: 'Consistency qoidasi bilan qanday ishlaysiz?', tx: 'Eng katta kunim foydaning katta qismini berib qoydi. Qolgan kunlarda lotni oshirmasdan davom etsam togrimi? Tajribangizni yozing.', f: 29, anon: 1 }
-];
-const WALL2 = [
-  { n: 'Qoplon-52', t: 'SL ni surdim', w: 'Narx SL ga yaqinlashganda "yana bir oz kutay" deb uzoqqa surdim. Baribir tegdi, zarar ikki baravar boldi.', nx: 'SL ni faqat yaqinlashtiraman, uzoqlashtirmayman.', h: 48, m: 23, anon: 0 },
-  { n: '', t: 'Yangilikda kirdim', w: 'CPI ga 5 daqiqa qolganda kirdim, spred ochilib SL ga tegdi.', nx: 'Muhim yangilikdan 30 daqiqa oldin savdo qilmayman.', h: 31, m: 40, anon: 1 },
-  { n: 'Mergan-23', t: 'Qoplab olmoqchi boldim', w: 'Ikkita stopdan keyin lotni ikki baravar qildim. Kun limiti yarmi ketdi.', nx: 'Zarardan keyin 20 daqiqa tanaffus.', h: 62, m: 51, anon: 0 },
-  { n: '', t: 'Rejasiz kirdim', w: 'Soat kech edi, zerikib kirib qoldim. Reja boyicha bu vaqtda savdo yoq edi.', nx: 'Soat 20:00 dan keyin terminalni yopaman.', h: 22, m: 37, anon: 1 }
-];
-const tInit = () => { if (S._t7) return; S._t7 = 1; S.cm = S.cm || 'rank'; S.pd = { w: '', nx: '', it: '', ix: '', cn: ld('certname', '') }; S.myW = ld('myW', []); S.myI = ld('myI', []); S.rx = ld('rx', {}); S.anon = ld('anon', true); S.itag = IT[0] };
+const tInit = () => { if (S._t7) return; S._t7 = 1; S.cm = S.cm || 'rank'; S.pd = { w: '', nx: '', it: '', ix: '', cn: ld('certname', '') }; S.anon = ld('anon', true); S.itag = IT[0] };
 const tgName = () => TGU.first_name || 'Treyder';
 const fmtP = v => (v >= 0 ? '+' : '') + v.toFixed(1) + '%';
 const myPct = () => { try { const n = new Date(); return mine.filter(t => { const d = new Date(t.ts); return d.getFullYear() == n.getFullYear() && d.getMonth() == n.getMonth() }).reduce((s, t) => s + (t.r || 0) * (t.risk || 1), 0) } catch (e) { return 0 } };
@@ -268,50 +245,111 @@ function chkPost(s) {
   return '';
 }
 const au = (n, anon) => anon || !n ? `<span class="au"><span class="ava2 an">🕶</span><b>Anonim treyder</b></span>` : `<span class="au"><span class="ava2">${esc(n[0])}</span><b>${esc(n)}</b></span>`;
-const rxb = (k, r, ic, tx, base) => { const key = k + ':' + r, on = !!S.rx[key]; return `<span class="${on ? 'on' : ''}" data-a="rx" data-k="${key}">${ic} ${tx}${base != null ? ' · ' + (base + (on ? 1 : 0)) : ''}</span>` };
-const segCm = () => `<div class="seg2 cm">${CMS.map(c => `<span class="${S.cm == c[0] ? 'on' : ''}" data-a="cm" data-v="${c[0]}">${c[1]}</span>`).join('')}</div>`;
+const rxb = (x, r, ic, tx, cnt) => { const v = (x.rx || {})[r] || [0, 0], lock = x.st != 'ok' || (x.mine && r != 's'); return `<span class="${v[1] ? 'on' : ''}" ${lock ? 'style="opacity:.55"' : `data-a="rx" data-k="${x.id}" data-r="${r}"`}>${ic} ${tx}${cnt ? ' · ' + v[0] : ''}</span>` };
+const qOf = k => ((S.fd && S.fd.queue) || []).filter(x => x.kind == k);
+const segCm = () => `<div class="seg2 cm">${CMS.map(c => { const n = c[0] == 'wall' ? qOf('w').length : c[0] == 'ideas' ? qOf('i').length : 0; return `<span class="${S.cm == c[0] ? 'on' : ''}" data-a="cm" data-v="${c[0]}">${c[1]}${n ? ` <b class="qn">${n}</b>` : ''}</span>` }).join('')}</div>`;
+
+/* ---------- server bilan aloqa (miniapp_api.py) ---------- */
+const API = 'https://sure767.pythonanywhere.com/';
+const initD = () => { try { return Telegram.WebApp.initData || '' } catch (e) { return '' } };
+async function api(op, extra) {
+  if (!initD()) throw new Error("Bu bo'lim faqat Telegram ichida ishlaydi. Mini appni @propwaybot dan oching.");
+  const c = new AbortController(), tm = setTimeout(() => c.abort(), 20000); let j = null;
+  try { j = await (await fetch(API, { method: 'POST', body: JSON.stringify(Object.assign({ init: initD(), op }, extra)), signal: c.signal })).json() } catch (e) { } finally { clearTimeout(tm) }
+  if (!j) throw new Error('Server javob bermadi. Internetni tekshirib, qayta urining.');
+  if (!j.ok) throw new Error(j.err || 'Xato chiqdi. Qayta urining.');
+  S.fd = j; S.fe = ''; S.fts = Date.now(); return j;
+}
+/* oyna ochiq yoki matn yozilayotgan bo'lsa, ekranni qayta chizmaymiz */
+function redraw() { if (S.tab == 'team' && S.cm != 'cert' && !S.sheet && !document.querySelector('.sheet')) render() }
+const monthTr = () => { const n = new Date(); return mine.filter(t => { const d = new Date(t.ts); return d.getFullYear() == n.getFullYear() && d.getMonth() == n.getMonth() }).map(t => [t.ts, t.r || 0, t.risk || 1]) };
+const myLook = () => { const p = eff(S.prof); return { bg: p.bg, fr: p.fr, dc: p.dc, nm: p.nm, sym: p.sym, bd: p.bd, rk: rankLvl() } };
+const joinD = anon => ({ anon, trades: monthTr().slice(-500), look: myLook() });
+const syncKey = d => new Date().getMonth() + JSON.stringify(d);
+async function loadFeed(force) {
+  if (S.fl || (!force && S.fts && Date.now() - S.fts < 30000)) return;
+  S.fl = 1; S.fts = Date.now();
+  try {
+    await api('feed');
+    if (S.fd.joined) { const d = joinD(S.fd.anon), k = syncKey(d); if (ld('synk', '') != k || !S.fd.sent) { await api('join', d); sv('synk', k) } }
+  } catch (e) { S.fe = e.message }
+  S.fl = 0; redraw();
+}
+async function act(op, extra, ok) {
+  if (S.busy) return; S.busy = 1;
+  try { await api(op, extra); S.busy = 0; if (ok) ok(); FX.H('ok') } catch (e) { S.busy = 0; FX.H('warn'); tip(e.message) }
+  if (S._bs) { S._bs = 0; document.querySelectorAll('.sheet').forEach(x => x.remove()); render() }
+  redraw();
+}
+/* yuborish: javob kelguncha oyna yopilmaydi, xato bo'lsa matn yo'qolmaydi */
+function sendPost(kind, tag, a, b, again) {
+  S._bs = 1; act('post', { kind, tag, a, b, anon: S.anon }, () => { S.sheet = null; if (kind == 'w') S.pd.w = S.pd.nx = ''; else S.pd.it = S.pd.ix = ''; tip("Yuborildi. Admin tekshirgach hammaga ko'rinadi.") }); S.sheet = again();
+}
+const ask = (m, f) => { try { Telegram.WebApp.showConfirm(m, y => y && f()) } catch (e) { if (confirm(m)) f() } };
+const card = (ic, h) => `<div class="card soon"><span style="font-size:22px">${ic}</span><span>${h}</span></div>`;
+/* server holati: yuklanmoqda yoki xato. Ma'lumot bor bo'lsa bo'sh qator */
+const netBox = () => S.fd ? '' : S.fe ? `${card('📡', esc(S.fe))}<button class="sec" data-a="refeed" style="width:100%">🔄 Qayta urinish</button>` : card('⏳', 'Yuklanmoqda…');
 
 function vTeam() {
-  tInit();
+  tInit(); if (S.cm != 'cert') loadFeed();
   const body = { rank: vRank, ideas: vIdeas, wall: vWall, cert: vCert }[S.cm] || vRank;
   return `<h1>Jamoa</h1><div class="sub">Reyting, g'oyalar, devor</div><div style="height:8px"></div>${segCm()}${body()}`;
 }
 function vRank() {
-  const L = SAMPLE.slice().sort((a, b) => b.m - a.m), who = e => ({ name: e.n, photo: '', letter: '' });
-  const sc = e => `<span class="sc" data-tick="${e.m}" data-dec="1" data-fmt="+{v}%">0</span>`;
-  const pod = (e, i) => pcard({ raw: 1, p: e, who: who(e), title: POST_T[i], cls: i == 0 ? 'first' : '', tilt: true, sa: true, size: i == 0 ? 72 : 58, lead: '', trail: '' }).replace('<div class="pc-t">', `<div class="pc-t">${i == 0 ? '<img class="crown" src="crown.png" alt="">' : `<img class="medal" src="${i == 1 ? '2nd' : '3rd'}_place_medal.png" alt="">`}`).replace(/<\/div><\/div>$/, `${sc(e)}</div></div>`);
-  const podH = `<div class="pod">${[1, 0, 2].map(i => pod(L[i], i)).join('')}</div>`;
-  const rows = L.slice(3).map((e, i) => `<div class="lr" style="--i:${i}">${pcard({ raw: 1, p: e, who: who(e), title: POST_T[i + 3], sm: 1, canvas: false, sa: true, tilt: false, lead: `<span class="rk">${i + 4}</span>`, trail: sc(e) })}</div>`).join('');
-  const mp = myPct(), gap = Math.max(0, L[9].m - mp);
-  const me = `<div class="lr me-row" style="--i:${L.length}">${pcard({ sm: 1, canvas: false, sa: false, tilt: false, title: RKN[rankLvl() - 1], lead: '<span class="rk">—</span>', trail: `<span class="sc ${mp > 0 ? '' : 'sc-neg'}">${fmtP(mp)}</span>` })}</div>`;
-  const pos = `<div class="card mypos"><div class="row"><div><div class="small">Bu oydagi hisob foizingiz</div><div class="b" style="font-size:24px;color:${mp >= 0 ? 'var(--ac)' : 'var(--bad)'}">${fmtP(mp)}</div></div><div style="text-align:right"><div class="small">Top 10 ga chiqish uchun</div><div class="b" style="color:var(--gold);font-size:15px">${gap > 0 ? "yana +" + gap.toFixed(1) + "% kerak" : 'Siz Top 10 dasiz'}</div></div></div><div class="prog" style="margin-top:10px"><i style="width:${Math.min(100, Math.max(0, mp / L[9].m * 100))}%"></i></div></div>`;
-  return `<div class="card soon"><span style="font-size:22px">🚧</span><span>Haqiqiy reyting boshqa treyderlar yig'ilganda ochiladi (serverdan keyin). Quyida shunday <b>ko'rinadi</b>, ma'lumotlar <b>namuna</b>.</span></div>
-  ${pos}<div class="cr">NAMUNA, HAQIQIY EMAS · BU OYDAGI HISOB FOIZI</div>${podH}${rows}${me}`;
+  const F = S.fd, mp = myPct(), n = monthTr().length, min = F ? F.min : 3;
+  const right = !F ? '' : !F.joined ? "Reytingda emassiz" : F.pos ? `${F.pos}-o'rin <span class="small">/ ${F.total}</span>` : n < min ? `yana ${min - n} ta sdelka` : 'Hisoblanmoqda';
+  const btn = !F ? '' : F.joined ? '<button class="sec" data-a="jleave" style="width:100%;margin-top:12px">Reytingdan chiqish</button>' : "<button data-a=\"jopen\" style=\"width:100%;margin-top:12px\">🏆 Reytingga qo'shilish</button>";
+  const pos = `<div class="card mypos"><div class="row"><div><div class="small">Bu oydagi hisob foizingiz</div><div class="b" style="font-size:24px;color:${mp >= 0 ? 'var(--ac)' : 'var(--bad)'}">${fmtP(mp)}</div></div><div style="text-align:right"><div class="small">Sizning o'rningiz</div><div class="b" style="color:var(--gold);font-size:15px">${right || '…'}</div></div></div>${btn}</div>`;
+  if (!F) return pos + netBox();
+  const L = F.board.map(cleanLook), who = e => ({ name: e.n, photo: '', letter: '' });
+  const sc = e => `<span class="sc ${e.m < 0 ? 'sc-neg' : ''}" data-tick="${e.m}" data-dec="1" data-fmt="${e.m < 0 ? '' : '+'}{v}%">0</span>`;
+  const pod = (e, i) => pcard({ raw: 1, p: e, who: who(e), title: POST_T[i], cls: i == 0 ? 'first' : '', tilt: true, sa: true, size: i == 0 ? 72 : 58, lead: '', trail: '' }).replace('<div class="pc-t">', `<div class="pc-t">${i == 0 ? '<img class="crown" src="crown.png" alt="">' : `<img class="medal" src="${i == 1 ? '2nd' : '3rd'}_place_medal.png" alt="">`}`).replace(/<\/div><\/div>$/, () => `${sc(e)}</div></div>`);
+  const top = L.length >= 3 ? 3 : 0;
+  const podH = top ? `<div class="pod">${[1, 0, 2].map(i => pod(L[i], i)).join('')}</div>` : '';
+  const rows = L.slice(top).map((e, i) => `<div class="lr ${e.me ? 'me-row' : ''}" style="--i:${i}">${pcard({ raw: 1, p: e, who: who(e), title: POST_T[i + top], sm: 1, canvas: false, sa: true, tilt: false, lead: `<span class="rk">${i + top + 1}</span>`, trail: sc(e) })}</div>`).join('');
+  return `${pos}${L.length ? `<div class="cr">BU OYDAGI HISOB FOIZI</div>${podH}${rows}` : card('🌱', "Bu oy reytingda hali hech kim yo'q. Birinchi bo'ling.")}
+  <div class="small" style="margin:14px 2px;line-height:1.55">Foizlar treyderlarning o'z jurnaliga yozganidan hisoblanadi, haqiqiy hisob tekshirilmagan. Reytingga shu oyda kamida ${min} ta sdelkasi bor treyderlar kiradi.</div>`;
+}
+/* serverdan kelgan bezaklar: faqat ro'yxatimizda borlari ko'rsatiladi */
+function cleanLook(e) {
+  const sy = SYF.includes(e.sym) || SYP.includes(e.sym) || (isSt(e.sym) && STK.includes(e.sym.slice(3)));
+  return Object.assign({}, e, { sym: sy ? e.sym : SYF[0], bd: (e.bd || []).filter(id => BD.some(b => b.id == id)), rk: Math.min(10, Math.max(1, e.rk | 0)), m: +e.m || 0 });
+}
+function joinSheet() {
+  return `<h2>🏆 Reytingga qo'shilish</h2><div class="small" style="line-height:1.6">Boshqalar nomingizni, shu oydagi hisob foizingizni va profil bezagingizni ko'radi. Buning uchun serverga shu oydagi sdelkalarning vaqti, natijasi (R) va riski yuboriladi. Izoh, juftlik va rasm yuborilmaydi. Istalgan payt chiqishingiz mumkin.</div>
+  <div class="grid2" style="margin-top:14px"><button data-a="join" data-v="0">👤 ${esc(tgName())}</button><button data-a="join" data-v="1">🕶 ${esc((S.fd && S.fd.nick) || 'Anonim')}</button></div><button class="sec" data-a="close" style="width:100%;margin-top:10px">Bekor</button>`;
+}
+const stLine = x => x.st == 'pending' ? '<div class="small" style="margin-top:8px">⏳ Admin tekshiradi. Hozircha faqat sizda ko\'rinadi.</div>' : x.st == 'no' ? '<div class="small" style="margin-top:8px">❌ Admin qo\'ymadi. Boshqalarga ko\'rinmaydi.</div>' : '';
+function postCard(x, q) {
+  const w = x.kind == 'w', del = !q && (x.mine || S.fd.admin) ? `<span data-a="pdel" data-k="${x.id}">🗑</span>` : '';
+  const body = w ? `<div class="lbl">Nima bo'ldi</div><div class="ptx">${esc(x.a)}</div><div class="lbl">Keyingi safar</div><div class="ptx">✅ ${esc(x.b)}</div>` : `<div class="b" style="margin:9px 0 4px">${esc(x.a)}</div><div class="ptx">${esc(x.b)}</div>`;
+  const foot = q ? `<div class="grid2" style="margin-top:10px"><button data-a="mod" data-k="${x.id}" data-v="1">✅ Qo'yish</button><button class="sec" data-a="mod" data-k="${x.id}" data-v="0">❌ Rad etish</button></div>`
+    : `${stLine(x)}<div class="rx">${w ? rxb(x, 'h', '👍', "Foydali bo'ldi", 1) + rxb(x, 'm', '🤝', 'Men ham', 1) : rxb(x, 'f', '🔥', 'Foydali', 1) + rxb(x, 's', '🔖', 'Saqlash')}${del}</div>`;
+  return `<div class="post"><div class="row">${au(x.n, !x.n)}<span class="pill2">${esc(x.tag)}</span></div>${body}${foot}</div>`;
+}
+function vPosts(k, list, empty) {
+  if (!S.fd) return netBox();
+  const Q = qOf(k), ids = Q.map(x => x.id), L = list.filter(x => !ids.includes(x.id));
+  return (Q.length ? `<div class="cr">🛠 TEKSHIRISH KERAK · ${Q.length}</div>${Q.map(x => postCard(x, 1)).join('')}<div class="cr">HAMMAGA KO'RINADIGANLAR</div>` : '') + (L.map(x => postCard(x)).join('') || card('🌱', empty));
 }
 function vIdeas() {
-  const own = S.myI.map((x, i) => ({ n: tgName(), tag: x.tag, ti: x.ti, tx: x.tx, f: 0, anon: x.anon, mine: 1, k: 'im' + i }));
-  const all = own.concat(IDEAS.map((x, i) => Object.assign({ k: 'i' + i }, x)));
-  return `<div class="card soon"><span style="font-size:22px">💡</span><span>Tahlil jarayoni, tajriba va savollaringizni yozing. <b>Signal yo'q</b>: kirish, SL, TP narxlari yozilmaydi. Hozir namuna, yozganingiz faqat sizda ko'rinadi.</span></div>
-  <button data-a="inew" style="width:100%;margin-bottom:12px">✍️ G'oya yozish</button>
-  ${all.map(x => `<div class="post"><div class="row">${au(x.n, x.anon)}<span class="pill2">${x.tag}</span></div><div class="b" style="margin:9px 0 4px">${esc(x.ti)}</div><div class="ptx">${esc(x.tx)}</div>${x.mine ? '<div class="small" style="margin-top:8px">⏳ Admin tekshiradi</div>' : ''}<div class="rx">${rxb(x.k, 'f', '🔥', 'Foydali', x.f)}${rxb(x.k, 's', '🔖', 'Saqlash')}</div></div>`).join('')}`;
+  return `${card('💡', "Tahlil jarayoni, tajriba va savollaringizni yozing. <b>Signal yo'q</b>: kirish, SL, TP narxlari yozilmaydi.")}
+  <button data-a="inew" style="width:100%;margin-bottom:12px">✍️ G'oya yozish</button>${vPosts('i', (S.fd || {}).ideas || [], "Hali g'oya yo'q. Birinchi bo'lib yozing.")}`;
 }
 function vWall() {
-  const own = S.myW.map((x, i) => ({ n: tgName(), t: x.t, w: x.w, nx: x.nx, h: 0, m: 0, anon: x.anon, mine: 1, k: 'wm' + i }));
-  const all = own.concat(WALL2.map((x, i) => Object.assign({ k: 'w' + i }, x)));
-  return `<div class="card soon"><span style="font-size:22px">🧱</span><span><b>Saboq devori.</b> Stop yegan sdelkangizdan saboq yozing, boshqalar ham xato qilmasin. Qolganlar <b>«Men ham»</b> yoki <b>«Foydali bo'ldi»</b> deb bosadi. Anonim yoki ismingiz bilan yozasiz. Hozir <b>namuna</b>, yozganingiz faqat sizda ko'rinadi.</span></div>
-  <button data-a="wnew" style="width:100%;margin-bottom:12px">✍️ Saboq yozish</button>
-  ${all.map(x => `<div class="post"><div class="row">${au(x.n, x.anon)}<span class="pill2">${x.t}</span></div><div class="lbl">Nima bo'ldi</div><div class="ptx">${esc(x.w)}</div><div class="lbl">Keyingi safar</div><div class="ptx">✅ ${esc(x.nx)}</div>${x.mine ? '<div class="small" style="margin-top:8px">⏳ Admin tekshiradi</div>' : ''}<div class="rx">${rxb(x.k, 'h', '👍', "Foydali bo'ldi", x.h)}${rxb(x.k, 'm', '🤝', 'Men ham', x.m)}</div></div>`).join('')}`;
+  return `${card('🧱', "<b>Saboq devori.</b> Stop yegan sdelkangizdan saboq yozing, boshqalar ham xato qilmasin. Anonim yoki ismingiz bilan yozasiz.")}
+  <button data-a="wnew" style="width:100%;margin-bottom:12px">✍️ Saboq yozish</button>${vPosts('w', (S.fd || {}).wall || [], "Hali saboq yo'q. Birinchi bo'lib yozing.")}`;
 }
 const anonRow = () => `<label>Qanday ko'rinasiz?</label><div class="chips"><span class="chip ${S.anon ? 'on' : ''}" data-a="anon" data-v="1">🕶 Anonim</span><span class="chip ${!S.anon ? 'on' : ''}" data-a="anon" data-v="0">👤 ${esc(tgName())}</span></div>`;
 function wallSheet2() {
   return `<h2>✍️ Saboq yozish</h2><label>Xato turi</label><div class="chips">${WT.map(t => `<span class="chip ${S.post.typ == t ? 'on' : ''}" data-a="wtype" data-v="${t}">${t}</span>`).join('')}</div>
   <label>Nima bo'ldi?</label><textarea id="wt" placeholder="Bir-ikki gap">${esc(S.pd.w)}</textarea><label>Keyingi safar nima qilasiz?</label><input id="wn" value="${esc(S.pd.nx)}" placeholder="Bitta qoida">${anonRow()}
-  <div class="small" style="margin-top:8px">Havola, @username va narx (kirish, SL, TP) yozib bo'lmaydi. Avval admin tekshiradi.</div><div class="grid2" style="margin-top:12px"><button data-a="wsend">Yuborish</button><button class="sec" data-a="close">Bekor</button></div>`;
+  <div class="small" style="margin-top:8px">Havola, @username va narx (kirish, SL, TP) yozib bo'lmaydi. Avval admin tekshiradi.</div><div class="grid2" style="margin-top:12px"><button data-a="wsend">${S.busy ? 'Yuborilmoqda…' : 'Yuborish'}</button><button class="sec" data-a="close">Bekor</button></div>`;
 }
 function ideaSheet() {
   return `<h2>💡 G'oya yozish</h2><label>Turi</label><div class="chips">${IT.map(t => `<span class="chip ${S.itag == t ? 'on' : ''}" data-a="itag" data-v="${t}">${t}</span>`).join('')}</div>
   <label>Sarlavha</label><input id="it" value="${esc(S.pd.it)}" placeholder="Qisqa nom"><label>Matn</label><textarea id="ix" placeholder="Tahlil jarayoni, tajriba yoki savol">${esc(S.pd.ix)}</textarea>${anonRow()}
-  <div class="small" style="margin-top:8px">Signal yo'q: kirish, SL, TP narxlari, havola va @username yozib bo'lmaydi. Avval admin tekshiradi.</div><div class="grid2" style="margin-top:12px"><button data-a="isend">Yuborish</button><button class="sec" data-a="close">Bekor</button></div>`;
+  <div class="small" style="margin-top:8px">Signal yo'q: kirish, SL, TP narxlari, havola va @username yozib bo'lmaydi. Avval admin tekshiradi.</div><div class="grid2" style="margin-top:12px"><button data-a="isend">${S.busy ? 'Yuborilmoqda…' : 'Yuborish'}</button><button class="sec" data-a="close">Bekor</button></div>`;
 }
 /* ---------- sertifikatlar (PROPWAY) ---------- */
 const CT = [['Bronza', 'BRONZE', '#b8793a', 10], ['Kumush', 'SILVER', '#8d99a8', 30], ['Oltin', 'GOLD', '#d4a72c', 50]];
@@ -545,28 +583,32 @@ function profClick(a, t) {
   if (a == 'psave') { saveProf(); S.pv = {}; S.sheet = null; return 1 }
   if (a == 'pcancel') { S.pv = {}; S.sheet = null; return 1 }
   if (a == 'prm') { S.rm = !S.rm; sv('rm', S.rm); FX.setRM(S.rm); return 1 }
-  if (a == 'lbm') { S.lbm = d.v; return 1 }
   tInit();
   if (a == 'cm') { S.cm = d.v; return 1 }
   if (a == 'anon') { S.anon = d.v == '1'; sv('anon', S.anon); S.sheet = S._asht == 'i' ? ideaSheet() : wallSheet2(); return 1 }
-  if (a == 'rx') { S.rx[d.k] = !S.rx[d.k]; sv('rx', S.rx); FX.H('ok'); return 1 }
+  if (a == 'rx') { act('react', { id: +d.k, r: d.r }); return 1 }
+  if (a == 'refeed') { S.fe = ''; loadFeed(1); return 1 }
+  if (a == 'jopen') { S.sheet = joinSheet(); return 1 }
+  if (a == 'join') { const D = joinD(d.v == '1'); S.sheet = null; act('join', D, () => sv('synk', syncKey(D))); return 1 }
+  if (a == 'jleave') { ask('Reytingdan chiqasizmi?', () => act('leave')); return 1 }
+  if (a == 'pdel') { ask("Yozuv o'chirilsinmi?", () => act('del', { id: +d.k })); return 1 }
+  if (a == 'mod') { act('mod', { id: +d.k, yes: d.v == '1' }); return 1 }
   if (a == 'wnew') { S._asht = 'w'; S.sheet = wallSheet2(); return 1 }
   if (a == 'wtype') { S.post.typ = d.v; S._asht = 'w'; S.sheet = wallSheet2(); return 1 }
   if (a == 'inew') { S._asht = 'i'; S.sheet = ideaSheet(); return 1 }
   if (a == 'itag') { S.itag = d.v; S._asht = 'i'; S.sheet = ideaSheet(); return 1 }
+  if ((a == 'wsend' || a == 'isend') && S.busy) { S.sheet = a == 'wsend' ? wallSheet2() : ideaSheet(); return 1 }
   if (a == 'wsend') {
     const w = S.pd.w.trim(), nx = S.pd.nx.trim(), bad = chkPost(w + ' ' + nx);
     if (w.length < 15 || nx.length < 5) { tip("Nima bo'lganini va keyingi safar nima qilishingizni yozing."); S.sheet = wallSheet2(); return 1 }
     if (bad) { tip(bad); S.sheet = wallSheet2(); return 1 }
-    S.myW.unshift({ t: S.post.typ, w, nx, anon: S.anon }); sv('myW', S.myW); S.pd.w = S.pd.nx = ''; S.sheet = null; S.cm = 'wall'; FX.H('ok');
-    tip("Yuborildi. Admin tekshirgach hammaga ko'rinadi. Hozircha namuna rejim: faqat sizda ko'rinadi."); return 1;
+    sendPost('w', S.post.typ, w, nx, wallSheet2); return 1;
   }
   if (a == 'isend') {
     const ti = S.pd.it.trim(), tx = S.pd.ix.trim(), bad = chkPost(ti + ' ' + tx);
     if (ti.length < 4 || tx.length < 25) { tip('Sarlavha va kamida bir-ikki gap matn yozing.'); S.sheet = ideaSheet(); return 1 }
     if (bad) { tip(bad); S.sheet = ideaSheet(); return 1 }
-    S.myI.unshift({ tag: S.itag, ti, tx, anon: S.anon }); sv('myI', S.myI); S.pd.it = S.pd.ix = ''; S.sheet = null; S.cm = 'ideas'; FX.H('ok');
-    tip("Yuborildi. Admin tekshirgach hammaga ko'rinadi. Hozircha namuna rejim: faqat sizda ko'rinadi."); return 1;
+    sendPost('i', S.itag, ti, tx, ideaSheet); return 1;
   }
   if (a == 'cd') { S.sheet = certDetail(d.v); return 1 }
   if (a == 'cimg') {

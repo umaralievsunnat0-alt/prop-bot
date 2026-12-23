@@ -407,3 +407,6 @@ button[disabled] { cursor: not-allowed }
 .unl-l { font-weight: 900; font-size: 20px; letter-spacing: 2px; margin: 2px 0 }
 .unl-p { font-weight: 900; font-size: 34px; margin: 10px 0 2px }
 .pod .pill { white-space: nowrap; font-size: 12px; padding: 4px 8px }
+
+/* v10: server */
+.qn { display: inline-block; min-width: 16px; padding: 0 4px; border-radius: 99px; background: #f0766c; color: #fff; font-size: 11px; line-height: 16px }

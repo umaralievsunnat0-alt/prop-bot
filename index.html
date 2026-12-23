@@ -39,11 +39,11 @@ label{display:block;font-size:12.5px;color:var(--hint);margin:10px 0 4px}
 .breath{width:150px;height:150px;border-radius:50%;margin:20px auto;background:radial-gradient(circle,#3ddc9788,#3ddc9722);display:grid;place-items:center;font-size:15px;transition:transform 4s ease-in-out}
 .bars{display:flex;gap:3px;align-items:flex-end;height:64px}.bars i{flex:1;background:var(--ac);border-radius:3px 3px 0 0;min-height:3px}
 
-</style><link rel="stylesheet" href="fx.css?v=9"><script src="https://cdn.jsdelivr.net/npm/@twemoji/api@15.1.0/dist/twemoji.min.js" defer></script><script src="fx.js?v=9"></script><script src="prof.js?v=9"></script></head><body><div id="app"></div><div class="tabs"><div id="tabs"></div></div>
+</style><link rel="stylesheet" href="fx.css?v=10"><script src="https://cdn.jsdelivr.net/npm/@twemoji/api@15.1.0/dist/twemoji.min.js" defer></script><script src="fx.js?v=10"></script><script src="prof.js?v=10"></script></head><body><div id="app"></div><div class="tabs"><div id="tabs"></div></div>
 <script>
 try{Telegram.WebApp.ready();Telegram.WebApp.expand();Telegram.WebApp.setHeaderColor('#0d1310');Telegram.WebApp.setBackgroundColor('#0d1310')}catch(e){}
 const $=s=>document.querySelector(s);
-// ---------- NAMUNA MA'LUMOT (haqiqiysi serverdan keladi) ----------
+// ---------- MA'LUMOT ----------
 let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
 const PAIRS=['EURUSD','XAUUSD','GBPUSD','NAS100'],MOODS=['😌','😰','😡','🥱','🤑'],RISK=250;
 const trades={};
@@ -70,8 +70,6 @@ const S={tab:'today',premium:ld('prem',true),unit:ld('unit','R'),sel:null,checks
  f:null,liked:{},sheet:null,ev:{lim:null,fol:null,err:'',goal:''},done:false,post:{typ:'SL ni surdim'}};
 {const c=ld('chk',{});S.checks=(c.d==TODAY&&c.a&&c.a.length==S.rules.length)?c.a.map(x=>x===true?1:x===false?0:x):S.rules.map(()=>0);const e=ld('ev',{});if(e.d==TODAY){S.done=true}}
 const saveChk=()=>sv('chk',{d:TODAY,a:S.checks});
-const LB=[['Tulpor-17',92,41,1],['Burgut-08',89,38,1],['Qoplon-52',87,33,0],['Sher-31',85,29,1],['Mergan-23',83,27,0],['Siz',78,9,S.premium?1:0],['Lochin-44',74,8,0],['Bars-12',70,6,0]];
-const WALL=[{n:'Qoplon-52',t:'SL ni surdim',w:'Narx SL ga yaqinlashganda "yana bir oz kutay" deb uzoqqa surdim. Baribir tegdi, zarar ikki baravar boldi.',nx:'SL ni faqat yaqinlashtiraman, uzoqlashtirmayman.',l:48,m:23,p:0},{n:'Sher-31',t:'Yangilikda kirdim',w:'CPI ga 5 daqiqa qolganda kirdim, spred ochilib SL ga tegdi.',nx:'Muhim yangilikdan 30 daqiqa oldin savdo qilmayman.',l:31,m:40,p:1},{n:'Mergan-23',t:'Qoplab olmoqchi boldim',w:'Ikkita stopdan keyin lotni ikki baravar qildim. Kun limiti yarmi ketdi.',nx:'Zarardan keyin 20 daqiqa tanaffus.',l:62,m:51,p:1}];
 const GL=[['Prosatka','Drawdown. Hisobdan qancha minus qilish mumkinligi chegarasi.'],['Trailing','Minus chegarasi foyda bilan birga yuqoriga siljiydi va pastga qaytmaydi.'],['Consistency rule','Eng katta kunlik foyda ÷ jami foyda × 100. Firma chegarasidan oshsa, pul yecha olmaysiz.'],['Sliv','Hisobni kuydirish.'],['Entry model','Aniq bir struktura boyicha savdoga kirish.'],['Skip day','Savdo qilmaydigan kun. Nol minusdan yaxshi.'],['Overtrade','Yoq joydan entry qidirib, haddan tashqari kop sdelka ochish.'],['Tilt','Zarardan keyin jahl bilan qoplab olishga urinish.']];
 const COURSE=['Prop nima va nega kerak','Prosatka va limitlar','Risk va lot hajmi','Entry model','Trade jurnal','Trading plan va skip days','Psixologiya va overtrade'];
 // ---------- yordamchi ----------
