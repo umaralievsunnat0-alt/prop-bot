@@ -39,7 +39,7 @@ label{display:block;font-size:12.5px;color:var(--hint);margin:10px 0 4px}
 .breath{width:150px;height:150px;border-radius:50%;margin:20px auto;background:radial-gradient(circle,#3ddc9788,#3ddc9722);display:grid;place-items:center;font-size:15px;transition:transform 4s ease-in-out}
 .bars{display:flex;gap:3px;align-items:flex-end;height:64px}.bars i{flex:1;background:var(--ac);border-radius:3px 3px 0 0;min-height:3px}
 
-</style><link rel="stylesheet" href="fx.css?v=10"><script src="https://cdn.jsdelivr.net/npm/@twemoji/api@15.1.0/dist/twemoji.min.js" defer></script><script src="fx.js?v=10"></script><script src="prof.js?v=10"></script></head><body><div id="app"></div><div class="tabs"><div id="tabs"></div></div>
+</style><link rel="stylesheet" href="fx.css?v=11"><script src="https://cdn.jsdelivr.net/npm/@twemoji/api@15.1.0/dist/twemoji.min.js" defer></script><script src="bilim.js?v=11"></script><script src="fx.js?v=11"></script><script src="prof.js?v=11"></script></head><body><div id="app"></div><div class="tabs"><div id="tabs"></div></div>
 <script>
 try{Telegram.WebApp.ready();Telegram.WebApp.expand();Telegram.WebApp.setHeaderColor('#0d1310');Telegram.WebApp.setBackgroundColor('#0d1310')}catch(e){}
 const $=s=>document.querySelector(s);
@@ -65,13 +65,11 @@ const RRS=['1','2','3','4'],RKS=['0.25','0.5','1','2'];
 const readForm=()=>{const g=id=>document.getElementById(id);if(!g('fp'))return;S.f.pair=g('fp').value;S.f.side=g('fs').value;const rr=g('fr').value.trim().replace(',','.'),rk=g('fk').value.trim().replace(',','.');if(rr)S.f.rr=rr;if(rk)S.f.risk=rk;S.f.why=g('fw').value;S.f.link=g('fl').value};
 function warn(){const t=trades[NOW.getDate()]||[];let n=0;for(let i=t.length-1;i>=0;i--){if(t[i].r<0)n++;else break}
  if(n>=3)tip('🛑 '+n+' ta ketma-ket zarar. Bugun toxtash vaqti. Ertaga yangi kun.')}
-const S={tab:'today',premium:ld('prem',true),unit:ld('unit','R'),sel:null,checks:[],nick:'Treyder',public:false,jt:'lb',
+const S={tab:'today',premium:true,unit:ld('unit','R'),sel:null,checks:[],nick:'Treyder',public:ld('pub',false),jt:'lb',
  rules:ld('rules',['Faqat London va NY sessiyasida','Risk har sdelkada 1% dan oshmaydi','SL har doim qoyiladi, surilmaydi','Kuniga eng kopi 3 ta sdelka','Zarardan keyin 20 daqiqa tanaffus','Muhim yangilikdan 30 daq. oldin savdo yoq']),
  f:null,liked:{},sheet:null,ev:{lim:null,fol:null,err:'',goal:''},done:false,post:{typ:'SL ni surdim'}};
 {const c=ld('chk',{});S.checks=(c.d==TODAY&&c.a&&c.a.length==S.rules.length)?c.a.map(x=>x===true?1:x===false?0:x):S.rules.map(()=>0);const e=ld('ev',{});if(e.d==TODAY){S.done=true}}
 const saveChk=()=>sv('chk',{d:TODAY,a:S.checks});
-const GL=[['Prosatka','Drawdown. Hisobdan qancha minus qilish mumkinligi chegarasi.'],['Trailing','Minus chegarasi foyda bilan birga yuqoriga siljiydi va pastga qaytmaydi.'],['Consistency rule','Eng katta kunlik foyda ÷ jami foyda × 100. Firma chegarasidan oshsa, pul yecha olmaysiz.'],['Sliv','Hisobni kuydirish.'],['Entry model','Aniq bir struktura boyicha savdoga kirish.'],['Skip day','Savdo qilmaydigan kun. Nol minusdan yaxshi.'],['Overtrade','Yoq joydan entry qidirib, haddan tashqari kop sdelka ochish.'],['Tilt','Zarardan keyin jahl bilan qoplab olishga urinish.']];
-const COURSE=['Prop nima va nega kerak','Prosatka va limitlar','Risk va lot hajmi','Entry model','Trade jurnal','Trading plan va skip days','Psixologiya va overtrade'];
 // ---------- yordamchi ----------
 const dayR=d=>(trades[d]||[]).reduce((a,t)=>a+t.r,0),fmt=(r)=>S.unit=='R'?(r>0?'+':'')+r.toFixed(1)+'R':(r>=0?'+':'-')+'$'+Math.abs(Math.round(r*RISK)),
  allT=()=>Object.values(trades).flat(),
@@ -96,7 +94,7 @@ function vToday(){const done=S.checks.filter(x=>x==1).length,miss=S.checks.filte
   <label>Bugungi eng katta xato</label><input id="err" value="${S.ev.err}" placeholder="Bir gap yozing">
   <label>Ertaga bitta maqsad</label><input id="goal" value="${S.ev.goal}" placeholder="Masalan: SL ni surmayman">
   <button data-a="save" style="margin-top:12px">Saqlash</button>`}</div>`,'Kechki xulosa')}
- <div class="card"><div class="row"><div><h2 style="margin:0">🎯 Jonli limit</h2><div class="small">Botda: Challenge bolimi</div></div><button class="sm sec" data-a="link">Ulash</button></div></div>`}
+ <div class="card"><div class="row"><div><h2 style="margin:0">🎯 Jonli limit</h2><div class="small">Botning Challenge bolimida ishlaydi</div></div><button class="sm sec" data-a="link">Qanday ochiladi?</button></div></div>`}
 
 // ---------- OYLIK STATISTIKA ----------
 function mstats(list){const L=list.slice().sort((a,b)=>(a.ts||0)-(b.ts||0)),n=L.length,isTP=t=>t.out?t.out=='TP':t.r>0,isSL=t=>t.out?t.out=='SL':t.r<0;
@@ -157,21 +155,21 @@ function vMe(){return `<h1>Profil</h1><div style="height:10px"></div>
  <div class="card"><h2 style="margin:0 0 10px">🎨 Mening profilim</h2>${profHead()}<div class="small">Reytingda nomingiz shu fon, ramka va nishonlar bilan ko'rinadi.</div></div>
  ${rankCard()}
  ${badgeCollection()}
- ${S.premium?`<div class="card"><div class="row"><span class="b">💎 Premium ko'rinishi yoqilgan</span></div><div class="small" style="margin-top:4px">Haqiqiy obuna holati botda: /premium</div></div>`:`<div class="card" style="border-color:#e0b84a66"><h2>💎 Premium · $5 / oy</h2><div class="small" style="line-height:1.7">✓ Kechki xulosa, intizom balli, seriya<br>✓ Cheksiz jurnal, soat va kayfiyat tahlili<br>✓ Jonli limit va ogohlantirish<br>✓ Reytingda 💎 nishon<br>✓ Yangilik eslatmasi<br>7 kun sinash mumkin</div><div class="grid2" style="margin-top:12px"><button data-a="buy">Sotib olish</button><button class="sec" data-a="buy">7 kun sinash</button></div></div>`}
+ ${S.premium?`<div class="card"><div class="row"><span class="b">💎 Sinov davrida hamma bezaklar ochiq</span></div><div class="small" style="margin-top:4px">Obuna holatingiz botda: /premium</div></div>`:`<div class="card" style="border-color:#e0b84a66"><h2>💎 Premium · $5 / oy</h2><div class="small" style="line-height:1.7">✓ Kechki xulosa, intizom balli, seriya<br>✓ Cheksiz jurnal, soat va kayfiyat tahlili<br>✓ Jonli limit va ogohlantirish<br>✓ Reytingda 💎 nishon<br>✓ Yangilik eslatmasi<br>7 kun sinash mumkin</div><div class="grid2" style="margin-top:12px"><button data-a="buy">Sotib olish</button><button class="sec" data-a="buy">7 kun sinash</button></div></div>`}
  
  <div class="card"><div class="row"><h2 style="margin:0">📋 Rejam</h2><button class="sm sec" data-a="edit">Tahrirlash</button></div><div class="small" style="margin-top:8px;line-height:1.7">${S.rules.map((r,i)=>`${i+1}. ${r}`).join('<br>')}</div></div>
  <div class="card menu"><h2>Yana</h2><a data-a="open" data-v="course"><span>🎓 7 kunlik kurs</span><span class="small">›</span></a><a data-a="open" data-v="gloss"><span>📖 Lug'at</span><span>›</span></a><a data-a="open" data-v="lot"><span>🎯 Lot kalkulyatori</span><span>›</span></a><a data-a="open" data-v="breath"><span>🫁 Nafas mashqi</span><span>›</span></a><a data-a="open" data-v="cert"><span>🧭 Qaysi shot menga mos?</span><span>›</span></a></div>
- <div class="card"><div class="row"><span class="small">Sinov: Premium / Tekin ko'rinish</span><button class="sm sec" data-a="tier">${S.premium?'Tekin korinish':'Premium korinish'}</button></div></div>${CREDITS}`}
-function openSheet(v){if(v=='course')return `<h2>🎓 7 kunlik kurs</h2>${COURSE.map((c,i)=>`<div class="row" style="padding:10px 0;border-bottom:1px solid var(--line)"><span>📘 ${i+1}-kun · ${c}</span></div>`).join('')}<button class="sec" data-a="close" style="margin-top:12px">Yopish</button>`;
+ ${S.fd&&S.fd.admin?`<div class="card"><div class="row"><span class="small">Sinov: Premium / Tekin ko'rinish</span><button class="sm sec" data-a="tier">${S.premium?'Tekin korinish':'Premium korinish'}</button></div></div>`:''}${CREDITS}`}
+function openSheet(v){if(v=='course')return courseSheet();
  if(v=='gloss')return `<h2>📖 Lug'at</h2><input id="q" placeholder="Qidirish…" oninput="gq(this.value)"><div id="gl">${glHtml('')}</div><button class="sec" data-a="close" style="margin-top:12px">Yopish</button>`;
- if(v=='lot')return `<h2>🎯 Lot kalkulyatori</h2><div class="grid2"><div><label>Balans ($)</label><input id="lb" type="number" value="50000" oninput="lc()"></div><div><label>Risk (%)</label><input id="lr" type="number" value="1" step="0.1" oninput="lc()"></div></div><label>Stop (pips)</label><input id="ls" type="number" value="20" oninput="lc()"><div class="card" style="margin-top:12px;text-align:center"><div class="small">Taxminan (EURUSD turidagi juftlik)</div><div class="big g" id="lo"></div></div><div class="small">Kontrakt qiymatini platformada tekshiring.</div><button class="sec" data-a="close" style="margin-top:12px">Yopish</button>`;
- if(v=='breath')return `<h2>🫁 90 soniya nafas</h2><div class="breath" id="br">Nafas oling</div><div class="small" style="text-align:center">4 soniya ichkariga · 4 soniya tashqariga</div><button class="sec" data-a="close" style="margin-top:12px">Yopish</button>`;
- return `<h2>🧭 Qaysi shot menga mos?</h2><div class="small">4 ta savol, firma emas shot turini aytadi. (Botdagi test shu yerga ko'chadi.)</div><button class="sec" data-a="close" style="margin-top:12px">Yopish</button>`}
-const glHtml=q=>GL.filter(g=>g[0].toLowerCase().includes(q.toLowerCase())).map(g=>`<div style="padding:10px 0;border-bottom:1px solid var(--line)"><div class="b">${g[0]}</div><div class="small">${g[1]}</div></div>`).join('');
-window.gq=v=>{$('#gl').innerHTML=glHtml(v)};window.lc=()=>{const b=+$('#lb').value,r=+$('#lr').value,s=+$('#ls').value;$('#lo').textContent=s>0?(Math.floor(b*r/100/(s*10)*100)/100).toFixed(2)+' lot':'-'};
+ if(v=='lot')return lotSheet();
+ if(v=='breath')return `<h2>🫁 90 soniya nafas</h2><div class="breath" id="br">Nafas oling</div><div class="b" id="brs" style="text-align:center;margin-bottom:6px"></div><div class="small" style="text-align:center">4 soniya ichkariga · 4 soniya tashqariga</div><button class="sec" data-a="close" style="margin-top:12px">Yopish</button>`;
+ S.qz=[];return quizSheet()}
+const glHtml=q=>(GL.filter(g=>(g[0]+' '+g[1]).toLowerCase().includes(q.trim().toLowerCase()))).map(g=>`<div style="padding:10px 0;border-bottom:1px solid var(--line)"><div class="b">${g[0]}</div><div class="small">${g[1]}</div></div>`).join('');
+window.gq=v=>{$('#gl').innerHTML=glHtml(v)};
 // ---------- chizish ----------
 function emo(){try{window.twemoji&&twemoji.parse(document.body,{folder:'svg',ext:'.svg'})}catch(e){}}
-function render(){renderTabs();$('#app').innerHTML={today:vToday,journal:vJournal,team:vTeam,me:vMe}[S.tab]();if(S.sheet){let s=document.createElement('div');s.className='sheet'+(S.sheet.includes('data-pop')?' pop':'');s.innerHTML='<div>'+S.sheet+'</div>';document.body.appendChild(s);s.onclick=e=>{if(e.target==s){S.sheet=null;render()}};if(S.sheet.includes('id="br"')){let k=0;const b=document.getElementById('br');setInterval(()=>{k++;b.style.transform=k%2?'scale(1.35)':'scale(1)';b.textContent=k%2?'Ichkariga…':'Tashqariga…'},4000);b.style.transform='scale(1.35)';b.textContent='Ichkariga…'}if(S.sheet.includes('id="lb"'))lc()};if(S.keep&&window._sc){const q=document.querySelector('.sheet>div');if(q)q.scrollTop=window._sc}S.keep=0;fxAfter()}
+function render(){renderTabs();$('#app').innerHTML={today:vToday,journal:vJournal,team:vTeam,me:vMe}[S.tab]();if(S.sheet){let s=document.createElement('div');s.className='sheet'+(S.sheet.includes('data-pop')?' pop':'');s.innerHTML='<div>'+S.sheet+'</div>';document.body.appendChild(s);s.onclick=e=>{if(e.target==s){S.sheet=null;render()}};if(S.sheet.includes('id="br"'))breathRun();if(S.sheet.includes('id="lb"'))lc()};if(S.keep&&window._sc){const q=document.querySelector('.sheet>div');if(q)q.scrollTop=window._sc}S.keep=0;fxAfter()}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-t],[data-a]');if(!t)return;if(['fmood','fplan','fsave','fout','frr','frk'].includes(t.dataset.a))readForm();if(['ptab','pset','psym','ptt','psave','pbadge','pcancel'].includes(t.dataset.a))readProf();window._sc=(document.querySelector('.sheet>div')||{}).scrollTop||0;if(t.dataset.a=='rsave')window._rl=($('#rl')||{}).value;if(['wsend','wtype','anon','isend','itag','cimg','cd','cm'].includes(t.dataset.a)&&window.readPost)readPost();document.querySelectorAll('.sheet').forEach(x=>x.remove());
  if(t.dataset.t){S.tab=t.dataset.t;S.sheet=null;render();const ap=document.getElementById('app');ap.classList.remove('fade');void ap.offsetWidth;ap.classList.add('fade');return}const a=t.dataset.a;
  if(a=='chk'){const i=+t.dataset.i,v=+t.dataset.v;S.checks[i]=S.checks[i]==v?0:v;saveChk()}
@@ -183,14 +181,14 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-t],[data-a
 else if(a=='jt')S.jt=t.dataset.v;
  
  else if(a=='like')S.liked[t.dataset.k]=!S.liked[t.dataset.k];
- else if(a=='pub')S.public=!S.public;else if(a=='tier'){S.premium=!S.premium;sv('prem',S.premium)}
+ else if(a=='pub'){S.public=!S.public;sv('pub',S.public)}else if(a=='tier'){S.premium=!S.premium}
  else if(a=='open')S.sheet=openSheet(t.dataset.v);
  else if(a=='ev'){S.ev[t.dataset.k]=+t.dataset.v;S.ev.err=$('#err')?$('#err').value:'';S.ev.goal=$('#goal')?$('#goal').value:''}
  else if(a=='save'){S.ev.err=$('#err')?$('#err').value:S.ev.err;S.ev.goal=$('#goal')?$('#goal').value:S.ev.goal;if(S.ev.lim==null||S.ev.fol==null){tip('Avval 2 ta savolga javob bering');return}S.done=true;sv('ev',Object.assign({d:TODAY},S.ev))}
- else if(profClick(a,t)){}
+ else if(profClick(a,t)||bilimClick(a,t.dataset)){}
  else if(a=='edit'){S.sheet=`<h2>📋 Rejam</h2><div class="small">Har bir qoida alohida qatorda.</div><textarea id="rl" style="min-height:170px">${esc(S.rules.join('\n'))}</textarea><div class="grid2" style="margin-top:12px"><button data-a="rsave">Saqlash</button><button class="sec" data-a="close">Bekor</button></div>`}
  else if(a=='rsave'){const v=(window._rl||'').split('\n').map(x=>x.trim()).filter(Boolean).slice(0,10);if(v.length){S.rules=v;sv('rules',v);S.checks=v.map(()=>0);saveChk()}S.sheet=null}
- else if(a=='buy'||a=='link'||a=='go'||a=='notrade'){const m={buy:'Premium olish botda: to\'lov kartasi orqali.',link:'Jonli limit hozir botda: pastdagi Challenge tugmasi. Bu yerga server tayyor bolgach ulanadi.',go:(S.checks.includes(0)?'Avval hamma qoidalarni belgilang: Qildim yoki Qilmadim.':S.checks.includes(2)?'Siz '+S.checks.filter(x=>x==2).length+' ta qoidani bajarmadingiz. Bugun savdo qilmaslik yaxshiroq.':'Hammasi bajarildi. Omad!'),notrade:'Yaxshi qaror. Nol minusdan yaxshi.',edit:'Reja tahriri botda va shu yerda bolad.'}[a];try{Telegram.WebApp.showAlert(m)}catch(x){alert(m)}return}
+ else if(a=='buy'||a=='link'||a=='go'||a=='notrade'){const m={buy:'Premium olish botda: to\'lov kartasi orqali.',link:'Mini appni yoping va botda Challenge tugmasini bosing.',go:(S.checks.includes(0)?'Avval hamma qoidalarni belgilang: Qildim yoki Qilmadim.':S.checks.includes(2)?'Siz '+S.checks.filter(x=>x==2).length+' ta qoidani bajarmadingiz. Bugun savdo qilmaslik yaxshiroq.':'Hammasi bajarildi. Omad!'),notrade:'Yaxshi qaror. Nol minusdan yaxshi.',edit:'Reja tahriri botda va shu yerda bolad.'}[a];try{Telegram.WebApp.showAlert(m)}catch(x){alert(m)}return}
  render()});
 render();addEventListener('load',()=>render());
 </script></body></html>

@@ -256,7 +256,7 @@ async function api(op, extra) {
   if (!initD()) throw new Error("Bu bo'lim faqat Telegram ichida ishlaydi. Mini appni @propwaybot dan oching.");
   const c = new AbortController(), tm = setTimeout(() => c.abort(), 20000); let j = null;
   try { j = await (await fetch(API, { method: 'POST', body: JSON.stringify(Object.assign({ init: initD(), op }, extra)), signal: c.signal })).json() } catch (e) { } finally { clearTimeout(tm) }
-  if (!j) throw new Error('Server javob bermadi. Internetni tekshirib, qayta urining.');
+  if (!j) throw new Error('Server hozir javob bermayapti. Internetni tekshiring yoki birozdan keyin qayta urining.');
   if (!j.ok) throw new Error(j.err || 'Xato chiqdi. Qayta urining.');
   S.fd = j; S.fe = ''; S.fts = Date.now(); return j;
 }

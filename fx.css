@@ -410,3 +410,7 @@ button[disabled] { cursor: not-allowed }
 
 /* v10: server */
 .qn { display: inline-block; min-width: 16px; padding: 0 4px; border-radius: 99px; background: #f0766c; color: #fff; font-size: 11px; line-height: 16px }
+.dars { white-space: pre-line; font-size: 15px; line-height: 1.6 }
+.dars.natija { white-space: normal }
+.dars p { margin: 0 0 10px }
+.sheet .menu a { display: flex; justify-content: space-between; align-items: center; padding: 13px 0; border-bottom: 1px solid var(--line); cursor: pointer }
