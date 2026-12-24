@@ -252,13 +252,16 @@ const segCm = () => `<div class="seg2 cm">${CMS.map(c => { const n = c[0] == 'wa
 /* ---------- server bilan aloqa (miniapp_api.py) ---------- */
 const API = 'https://propway-bot.onrender.com/';
 const initD = () => { try { return Telegram.WebApp.initData || '' } catch (e) { return '' } };
-async function api(op, extra) {
+async function apiRaw(op, extra) {
   if (!initD()) throw new Error("Bu bo'lim faqat Telegram ichida ishlaydi. Mini appni @propwaybot dan oching.");
   const c = new AbortController(), tm = setTimeout(() => c.abort(), 20000); let j = null;
   try { j = await (await fetch(API, { method: 'POST', body: JSON.stringify(Object.assign({ init: initD(), op }, extra)), signal: c.signal })).json() } catch (e) { } finally { clearTimeout(tm) }
   if (!j) throw new Error('Server hozir javob bermayapti. Internetni tekshiring yoki birozdan keyin qayta urining.');
   if (!j.ok) throw new Error(j.err || 'Xato chiqdi. Qayta urining.');
-  S.fd = j; S.fe = ''; S.fts = Date.now();
+  return j;
+}
+async function api(op, extra) {
+  const j = await apiRaw(op, extra); S.fd = j; S.fe = ''; S.fts = Date.now();
   if (S.nick != j.nick) { S.nick = j.nick; sv('nick', S.nick) }
   if (j.joined && S.public == j.anon) { S.public = !j.anon; sv('pub', S.public) }
   return j;

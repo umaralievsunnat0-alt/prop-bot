@@ -39,7 +39,7 @@ label{display:block;font-size:12.5px;color:var(--hint);margin:10px 0 4px}
 .breath{width:150px;height:150px;border-radius:50%;margin:20px auto;background:radial-gradient(circle,#3ddc9788,#3ddc9722);display:grid;place-items:center;font-size:15px;transition:transform 4s ease-in-out}
 .bars{display:flex;gap:3px;align-items:flex-end;height:64px}.bars i{flex:1;background:var(--ac);border-radius:3px 3px 0 0;min-height:3px}
 
-</style><link rel="stylesheet" href="fx.css?v=13"><script src="https://cdn.jsdelivr.net/npm/@twemoji/api@15.1.0/dist/twemoji.min.js" defer></script><script src="bilim.js?v=13"></script><script src="fx.js?v=13"></script><script src="prof.js?v=13"></script></head><body><div id="app"></div><div class="tabs"><div id="tabs"></div></div>
+</style><link rel="stylesheet" href="fx.css?v=13"><script src="https://cdn.jsdelivr.net/npm/@twemoji/api@15.1.0/dist/twemoji.min.js" defer></script><script src="bilim.js?v=13"></script><script src="fx.js?v=13"></script><script src="prof.js?v=14"></script></head><body><div id="app"></div><div class="tabs"><div id="tabs"></div></div>
 <script>
 try{Telegram.WebApp.ready();Telegram.WebApp.expand();Telegram.WebApp.setHeaderColor('#0d1310');Telegram.WebApp.setBackgroundColor('#0d1310')}catch(e){}
 const $=s=>document.querySelector(s);
@@ -73,7 +73,7 @@ const saveChk=()=>sv('chk',{d:TODAY,a:S.checks});
 // ---------- yordamchi ----------
 const dayR=d=>(trades[d]||[]).reduce((a,t)=>a+t.r,0),fmt=(r)=>S.unit=='R'?(r>0?'+':'')+r.toFixed(1)+'R':(r>=0?'+':'-')+'$'+Math.abs(Math.round(r*RISK)),
  allT=()=>Object.values(trades).flat(),
- planPct=()=>{const w=Date.now()-7*864e5,l=mine.filter(t=>t.ts>=w);return l.length?Math.round(l.filter(t=>t.plan).length/l.length*100):null},
+ planPct=()=>{const w=Date.now()-7*864e5,l=mine.filter(t=>t.ts>=w&&t.plan!=null);return l.length?Math.round(l.filter(t=>t.plan).length/l.length*100):null},
  score=()=>{const c=S.rules.length?S.checks.filter(x=>x==1).length/S.rules.length*100:0,p=planPct();return Math.round(p==null?c:c*.5+p*.5)},
  streak=()=>{const days=new Set(mine.map(t=>{const d=new Date(t.ts);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}));let n=0,d=new Date();const k=x=>x.getFullYear()+'-'+(x.getMonth()+1)+'-'+x.getDate();if(!days.has(k(d)))d.setDate(d.getDate()-1);while(days.has(k(d))){n++;d.setDate(d.getDate()-1)}return n};
 function lockWrap(inner,title){return S.premium?inner:`<div class="lock">${'<div class="in">'+inner+'</div>'}<div class="ov"><div class="b">💎 ${title}</div><div class="small">Premium uchun</div><button class="sm" data-a="buy">Premium olish</button></div></div>`}
@@ -109,7 +109,7 @@ function statsHtml(all){const m=mstats(all),stat=(l,v,c)=>`<div class="card" sty
  const free=`<h2 style="margin:14px 0 8px">📊 Oylik statistika</h2><div class="grid2">${stat('Jami natija',sR(m.tot),m.tot>=0?'g':'r')}${stat('Win rate',Math.round(m.wr)+'%')}${stat('Sdelkalar',m.n)}${stat('✅ TP · ❌ SL · ➖ BE',m.tp+' · '+m.sl+' · '+m.be)}</div>`;
  const pr=new Date(NOW.getFullYear(),NOW.getMonth()-1,1),pl=mine.filter(t=>{const d=new Date(t.ts);return d.getFullYear()==pr.getFullYear()&&d.getMonth()==pr.getMonth()}),pm=mstats(pl);
  const pairs={};m.L.forEach(t=>{(pairs[t.pair]=pairs[t.pair]||[]).push(t)});
- const yes=m.L.filter(t=>t.plan),no=m.L.filter(t=>!t.plan),avgR=a=>a.length?a.reduce((x,t)=>x+t.r,0)/a.length:0;
+ const yes=m.L.filter(t=>t.plan),no=m.L.filter(t=>t.plan===false),avgR=a=>a.length?a.reduce((x,t)=>x+t.r,0)/a.length:0;
  const prem=`<div class="card"><h2>🔬 Chuqur tahlil</h2>
   <div class="row" style="padding:5px 0"><span class="small">O'rtacha natija (expectancy)</span><span class="b ${m.avg>=0?'g':'r'}">${sR(m.avg)} / sdelka</span></div>
   <div class="row" style="padding:5px 0"><span class="small">Profit factor</span><span class="b">${m.pf>=99?'∞':m.pf.toFixed(2)}</span></div>
@@ -128,17 +128,17 @@ const myName=()=>S.public?esc(TGU.first_name||'Treyder'):S.nick;
 profInit();
 
 // ---------- JURNAL ----------
-function vJournal(){const days=Object.keys(trades).map(Number),tot=days.reduce((a,d)=>a+dayR(d),0),all=allT(),wins=all.filter(t=>t.r>0).length,plan=all.filter(t=>t.plan).length;
+function vJournal(){const days=Object.keys(trades).map(Number),tot=days.reduce((a,d)=>a+dayR(d),0),all=allT(),wins=all.filter(t=>t.r>0).length,known=all.filter(t=>t.plan!=null),plan=known.filter(t=>t.plan).length;
  let cells=['Du','Se','Ch','Pa','Ju','Sh','Ya'].map(x=>`<div class="h">${x}</div>`).join('');const first=(new Date(NOW.getFullYear(),NOW.getMonth(),1).getDay()+6)%7;for(let i=0;i<first;i++)cells+='<div></div>';
- for(let d=1;d<=new Date(NOW.getFullYear(),NOW.getMonth()+1,0).getDate();d++){const t=trades[d];if(!t){cells+=`<div class="day none"><b>${d}</b></div>`;continue}const r=dayR(d),pl=Math.round(t.filter(x=>x.plan).length/t.length*100);
-  cells+=`<div class="day ${r>=0?'pos':'neg'} ${S.sel==d?'sel':''}" data-a="day" data-d="${d}"><b>${d}</b><span class="v ${r>=0?'g':'r'}">${fmt(r)}</span><span class="p">${t.length} sd · ${pl}%</span></div>`}
- return `<div class="row"><h1>Jurnal</h1><div class="chips"><span class="chip ${S.unit=='R'?'on':''}" data-a="unit" data-v="R">R</span><span class="chip ${S.unit=='$'?'on':''}" data-a="unit" data-v="$">$</span></div></div><div class="sub">${MON[NOW.getMonth()]} ${NOW.getFullYear()}</div>${mine.length?'':'<div class="small" style="margin-top:6px">Hali sdelka yoq. «Yangi sdelka» tugmasi bilan birinchisini yozing.</div>'}<div style="height:10px"></div>
- <div class="grid2"><div class="card"><div class="small">Oy natijasi</div><div class="big ${tot>=0?'g':'r'}">${fmt(tot)}</div></div><div class="card"><div class="small">Rejaga amal qilgan</div><div class="big">${all.length?Math.round(plan/all.length*100):0}%</div></div></div>
+ for(let d=1;d<=new Date(NOW.getFullYear(),NOW.getMonth()+1,0).getDate();d++){const t=trades[d];if(!t){cells+=`<div class="day none"><b>${d}</b></div>`;continue}const r=dayR(d),kn=t.filter(x=>x.plan!=null),pl=kn.length?Math.round(kn.filter(x=>x.plan).length/kn.length*100)+'%':'-';
+  cells+=`<div class="day ${r>=0?'pos':'neg'} ${S.sel==d?'sel':''}" data-a="day" data-d="${d}"><b>${d}</b><span class="v ${r>=0?'g':'r'}">${fmt(r)}</span><span class="p">${t.length} sd · ${pl}</span></div>`}
+ return `<div class="row"><h1>Jurnal</h1><div class="chips"><span class="chip ${S.unit=='R'?'on':''}" data-a="unit" data-v="R">R</span><span class="chip ${S.unit=='$'?'on':''}" data-a="unit" data-v="$">$</span></div></div><div class="sub">${MON[NOW.getMonth()]} ${NOW.getFullYear()}</div>${mine.length?'':'<div class="small" style="margin-top:6px">Hali sdelka yoq. «Yangi sdelka» tugmasi bilan birinchisini yozing.</div>'}<div style="height:10px"></div>${autoCard()}
+ <div class="grid2"><div class="card"><div class="small">Oy natijasi</div><div class="big ${tot>=0?'g':'r'}">${fmt(tot)}</div></div><div class="card"><div class="small">Rejaga amal qilgan</div><div class="big">${known.length?Math.round(plan/known.length*100)+'%':'-'}</div></div></div>
  <div class="card"><div class="cal">${cells}</div><div class="small" style="margin-top:8px">Katak: natija · sdelka soni · rejaga amal %</div></div>
  <button data-a="add" style="margin-bottom:12px">➕ Yangi sdelka</button>
  ${statsHtml(all)}`}
-function daySheet(d){const t=trades[d]||[];return `<div class="row"><h2 style="margin:0">${d}-${MON[NOW.getMonth()].toLowerCase()}</h2><span class="b ${dayR(d)>=0?'g':'r'}">${fmt(dayR(d))}</span></div><div style="height:8px"></div>${t.map(x=>`<div class="card" style="margin-bottom:8px"><div class="row"><span class="b">${x.pair} ${x.side} ${x.mood} ${x.out?'· '+x.out:''}</span><span class="b ${x.r>=0?'g':'r'}">${fmt(x.r)}</span></div><div class="small">${x.hour}:00 · ${x.plan?'✅ rejaga amal qildi':'❌ rejadan chiqdi'}</div><div class="small">💭 ${esc(x.why)}</div>${x.i!==undefined?`<button class="sec sm" data-a="del" data-i="${x.i}" style="margin-top:8px">🗑 Ochirish</button>`:''}</div>`).join('')}<button class="sec" data-a="close">Yopish</button>`}
-function addSheet(){const f=S.f||(S.f=newF());return `<h2>➕ Yangi sdelka</h2><div class="grid2"><div><label>Juftlik</label><select id="fp">${PAIRS.map(p=>`<option ${p==f.pair?'selected':''}>${p}</option>`).join('')}</select></div><div><label>Yo'nalish</label><select id="fs"><option ${f.side=='Buy'?'selected':''}>Buy</option><option ${f.side=='Sell'?'selected':''}>Sell</option></select></div></div>
+function daySheet(d){const t=trades[d]||[];return `<div class="row"><h2 style="margin:0">${d}-${MON[NOW.getMonth()].toLowerCase()}</h2><span class="b ${dayR(d)>=0?'g':'r'}">${fmt(dayR(d))}</span></div><div style="height:8px"></div>${t.map(x=>`<div class="card" style="margin-bottom:8px"><div class="row"><span class="b">${esc(x.pair)} ${esc(x.side)} ${x.mood} ${x.out?'· '+x.out:''}</span><span class="b ${x.r>=0?'g':'r'}">${fmt(x.r)}</span></div><div class="small">${x.hour}:00 · ${x.plan==null?'✍️ hali to\'ldirilmagan':x.plan?'✅ rejaga amal qildi':'❌ rejadan chiqdi'}</div>${autoNote(x)}${x.why?`<div class="small">💭 ${esc(x.why)}</div>`:''}${x.fn?`<button class="sm" data-a="ffill" data-k="${esc(x.fn)}" style="margin:8px 8px 0 0">${x.plan==null?"To'ldirish":'Tahrirlash'}</button>`:''}${x.i!==undefined?`<button class="sec sm" data-a="del" data-i="${x.i}" style="margin-top:8px">🗑 Ochirish</button>`:''}</div>`).join('')}<button class="sec" data-a="close">Yopish</button>`}
+function addSheet(){const f=S.f||(S.f=newF());return `<h2>${f.key?"✍️ Sdelkani to'ldirish":'➕ Yangi sdelka'}</h2><div class="grid2"><div><label>Juftlik</label><select id="fp">${(PAIRS.includes(f.pair)?PAIRS:[f.pair].concat(PAIRS)).map(p=>`<option ${p==f.pair?'selected':''}>${p}</option>`).join('')}</select></div><div><label>Yo'nalish</label><select id="fs"><option ${f.side=='Buy'?'selected':''}>Buy</option><option ${f.side=='Sell'?'selected':''}>Sell</option></select></div></div>
  <label>Natija turi</label><div class="chips">${[['TP','✅ TP · plyus'],['SL','❌ SL · minus'],['BE','➖ BE · nol']].map(x=>`<span class="chip ${f.out==x[0]?'on':''}" data-a="fout" data-v="${x[0]}">${x[1]}</span>`).join('')}</div>
  ${f.out=='BE'?'':`<label>Qancha R ${f.out=='SL'?'yoqotdingiz':'oldingiz'}?</label><div class="chips">${RRS.map(v=>`<span class="chip ${f.rr==v?'on':''}" data-a="frr" data-v="${v}">${v}R</span>`).join('')}</div><input id="fr" type="text" inputmode="decimal" value="${RRS.includes(f.rr)?'':esc(f.rr)}" placeholder="boshqa qiymat, masalan 0.5 yoki 5.5" style="margin-top:8px">`}
  ${f.out=='BE'?'<input id="fr" type="hidden" value="">':''}
@@ -169,15 +169,16 @@ const glHtml=q=>(GL.filter(g=>(g[0]+' '+g[1]).toLowerCase().includes(q.trim().to
 window.gq=v=>{$('#gl').innerHTML=glHtml(v)};
 // ---------- chizish ----------
 function emo(){try{window.twemoji&&twemoji.parse(document.body,{folder:'svg',ext:'.svg'})}catch(e){}}
-function render(){renderTabs();$('#app').innerHTML={today:vToday,journal:vJournal,team:vTeam,me:vMe}[S.tab]();if(S.sheet){let s=document.createElement('div');s.className='sheet'+(S.sheet.includes('data-pop')?' pop':'');s.innerHTML='<div>'+S.sheet+'</div>';document.body.appendChild(s);s.onclick=e=>{if(e.target==s){S.sheet=null;render()}};if(S.sheet.includes('id="br"'))breathRun();if(S.sheet.includes('id="lb"'))lc()};if(S.keep&&window._sc){const q=document.querySelector('.sheet>div');if(q)q.scrollTop=window._sc}S.keep=0;fxAfter()}
+function render(){if(!S.sheet&&autoFlush())setTimeout(()=>loadFeed(1),0);if(S.tab=='journal')autoLoad();renderTabs();$('#app').innerHTML={today:vToday,journal:vJournal,team:vTeam,me:vMe}[S.tab]();if(S.sheet){let s=document.createElement('div');s.className='sheet'+(S.sheet.includes('data-pop')?' pop':'');s.innerHTML='<div>'+S.sheet+'</div>';document.body.appendChild(s);s.onclick=e=>{if(e.target==s){S.sheet=null;render()}};if(S.sheet.includes('id="br"'))breathRun();if(S.sheet.includes('id="lb"'))lc()};if(S.keep&&window._sc){const q=document.querySelector('.sheet>div');if(q)q.scrollTop=window._sc}S.keep=0;fxAfter()}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-t],[data-a]');if(!t)return;if(['fmood','fplan','fsave','fout','frr','frk'].includes(t.dataset.a))readForm();if(['ptab','pset','psym','ptt','psave','pbadge','pcancel'].includes(t.dataset.a))readProf();window._sc=(document.querySelector('.sheet>div')||{}).scrollTop||0;if(t.dataset.a=='rsave')window._rl=($('#rl')||{}).value;if(['wsend','wtype','anon','isend','itag','cimg','cd','cm'].includes(t.dataset.a)&&window.readPost)readPost();document.querySelectorAll('.sheet').forEach(x=>x.remove());
  if(t.dataset.t){S.tab=t.dataset.t;S.sheet=null;render();const ap=document.getElementById('app');ap.classList.remove('fade');void ap.offsetWidth;ap.classList.add('fade');return}const a=t.dataset.a;
  if(a=='chk'){const i=+t.dataset.i,v=+t.dataset.v;S.checks[i]=S.checks[i]==v?0:v;saveChk()}
  else if(a=='unit'){S.unit=t.dataset.v;sv('unit',S.unit)}else if(a=='day')S.sheet=daySheet(+t.dataset.d),S.sel=+t.dataset.d;
  else if(a=='add'){S.f=newF();S.sheet=addSheet()}else if(a=='close')S.sheet=null;else if(a=='fout'){S.f.out=t.dataset.v;if(RRS.includes(S.f.rr))S.f.rr=S.f.out=='SL'?'1':'2';S.sheet=addSheet()}else if(a=='frr'){S.f.rr=t.dataset.v;S.sheet=addSheet()}else if(a=='frk'){S.f.risk=t.dataset.v;S.sheet=addSheet()}else if(a=='fmood'){S.f.mood=+t.dataset.v;S.sheet=addSheet()}else if(a=='fplan'){S.f.plan=!S.f.plan;S.sheet=addSheet()}
  else if(a=='fsave'){let r=0;const v=Math.abs(parseFloat(String(S.f.rr).replace(',','.')));if(S.f.out!='BE'){if(isNaN(v)||v==0){tip('Natijani (R) tanlang yoki yozing');S.sheet=addSheet();return render()}r=S.f.out=='SL'?-v:v}
-  mine.push({ts:Date.now(),pair:S.f.pair,side:S.f.side,r,out:S.f.out,risk:parseFloat(S.f.risk)||1,plan:S.f.plan,mood:MOODS[S.f.mood]||'',why:S.f.why,link:S.f.link});saveMine();rebuild();S.sheet=null;render();warn();return}
- else if(a=='del'){mine.splice(+t.dataset.i,1);saveMine();rebuild();S.sheet=null}
+  const nt={ts:Date.now(),pair:S.f.pair,side:S.f.side,r,out:S.f.out,risk:parseFloat(S.f.risk)||1,plan:S.f.plan,mood:MOODS[S.f.mood]||'',why:S.f.why,link:S.f.link};if(autoSave(nt))return;mine.push(nt);saveMine();rebuild();S.sheet=null;render();warn();return}
+ else if(a=='ffill'){const x=mine.find(q=>q.fn==t.dataset.k);if(x){S.f=autoForm(x);S.sheet=addSheet()}}
+ else if(a=='del'){autoDrop(mine[+t.dataset.i]);mine.splice(+t.dataset.i,1);saveMine();rebuild();S.sheet=null}
 else if(a=='jt')S.jt=t.dataset.v;
  
  else if(a=='like')S.liked[t.dataset.k]=!S.liked[t.dataset.k];
@@ -190,5 +191,6 @@ else if(a=='jt')S.jt=t.dataset.v;
  else if(a=='rsave'){const v=(window._rl||'').split('\n').map(x=>x.trim()).filter(Boolean).slice(0,10);if(v.length){S.rules=v;sv('rules',v);S.checks=v.map(()=>0);saveChk()}S.sheet=null}
  else if(a=='buy'||a=='link'||a=='go'||a=='notrade'){const m={buy:'Premium olish botda: to\'lov kartasi orqali.',link:'Mini appni yoping va botda Challenge tugmasini bosing.',go:(S.checks.includes(0)?'Avval hamma qoidalarni belgilang: Qildim yoki Qilmadim.':S.checks.includes(2)?'Siz '+S.checks.filter(x=>x==2).length+' ta qoidani bajarmadingiz. Bugun savdo qilmaslik yaxshiroq.':'Hammasi bajarildi. Omad!'),notrade:'Yaxshi qaror. Nol minusdan yaxshi.',edit:'Reja tahriri botda va shu yerda bolad.'}[a];try{Telegram.WebApp.showAlert(m)}catch(x){alert(m)}return}
  render()});
+</script><script src="auto.js?v=14"></script><script>
 render();addEventListener('load',()=>render());
 </script></body></html>
