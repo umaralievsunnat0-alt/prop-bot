@@ -250,7 +250,7 @@ const qOf = k => ((S.fd && S.fd.queue) || []).filter(x => x.kind == k);
 const segCm = () => `<div class="seg2 cm">${CMS.map(c => { const n = c[0] == 'wall' ? qOf('w').length : c[0] == 'ideas' ? qOf('i').length : 0; return `<span class="${S.cm == c[0] ? 'on' : ''}" data-a="cm" data-v="${c[0]}">${c[1]}${n ? ` <b class="qn">${n}</b>` : ''}</span>` }).join('')}</div>`;
 
 /* ---------- server bilan aloqa (miniapp_api.py) ---------- */
-const API = 'https://sure767.pythonanywhere.com/';
+const API = 'https://propway-bot.onrender.com/';
 const initD = () => { try { return Telegram.WebApp.initData || '' } catch (e) { return '' } };
 async function api(op, extra) {
   if (!initD()) throw new Error("Bu bo'lim faqat Telegram ichida ishlaydi. Mini appni @propwaybot dan oching.");
