@@ -39,7 +39,7 @@ label{display:block;font-size:12.5px;color:var(--hint);margin:10px 0 4px}
 .breath{width:150px;height:150px;border-radius:50%;margin:20px auto;background:radial-gradient(circle,#3ddc9788,#3ddc9722);display:grid;place-items:center;font-size:15px;transition:transform 4s ease-in-out}
 .bars{display:flex;gap:3px;align-items:flex-end;height:64px}.bars i{flex:1;background:var(--ac);border-radius:3px 3px 0 0;min-height:3px}
 
-</style><link rel="stylesheet" href="fx.css?v=11"><script src="https://cdn.jsdelivr.net/npm/@twemoji/api@15.1.0/dist/twemoji.min.js" defer></script><script src="bilim.js?v=11"></script><script src="fx.js?v=11"></script><script src="prof.js?v=12"></script></head><body><div id="app"></div><div class="tabs"><div id="tabs"></div></div>
+</style><link rel="stylesheet" href="fx.css?v=13"><script src="https://cdn.jsdelivr.net/npm/@twemoji/api@15.1.0/dist/twemoji.min.js" defer></script><script src="bilim.js?v=13"></script><script src="fx.js?v=13"></script><script src="prof.js?v=13"></script></head><body><div id="app"></div><div class="tabs"><div id="tabs"></div></div>
 <script>
 try{Telegram.WebApp.ready();Telegram.WebApp.expand();Telegram.WebApp.setHeaderColor('#0d1310');Telegram.WebApp.setBackgroundColor('#0d1310')}catch(e){}
 const $=s=>document.querySelector(s);
@@ -65,7 +65,7 @@ const RRS=['1','2','3','4'],RKS=['0.25','0.5','1','2'];
 const readForm=()=>{const g=id=>document.getElementById(id);if(!g('fp'))return;S.f.pair=g('fp').value;S.f.side=g('fs').value;const rr=g('fr').value.trim().replace(',','.'),rk=g('fk').value.trim().replace(',','.');if(rr)S.f.rr=rr;if(rk)S.f.risk=rk;S.f.why=g('fw').value;S.f.link=g('fl').value};
 function warn(){const t=trades[NOW.getDate()]||[];let n=0;for(let i=t.length-1;i>=0;i--){if(t[i].r<0)n++;else break}
  if(n>=3)tip('🛑 '+n+' ta ketma-ket zarar. Bugun toxtash vaqti. Ertaga yangi kun.')}
-const S={tab:'today',premium:true,unit:ld('unit','R'),sel:null,checks:[],nick:'Treyder',public:ld('pub',false),jt:'lb',
+const S={tab:'today',premium:true,unit:ld('unit','R'),sel:null,checks:[],nick:ld('nick','Treyder'),public:ld('pub',false),jt:'lb',
  rules:ld('rules',['Faqat London va NY sessiyasida','Risk har sdelkada 1% dan oshmaydi','SL har doim qoyiladi, surilmaydi','Kuniga eng kopi 3 ta sdelka','Zarardan keyin 20 daqiqa tanaffus','Muhim yangilikdan 30 daq. oldin savdo yoq']),
  f:null,liked:{},sheet:null,ev:{lim:null,fol:null,err:'',goal:''},done:false,post:{typ:'SL ni surdim'}};
 {const c=ld('chk',{});S.checks=(c.d==TODAY&&c.a&&c.a.length==S.rules.length)?c.a.map(x=>x===true?1:x===false?0:x):S.rules.map(()=>0);const e=ld('ev',{});if(e.d==TODAY){S.done=true}}
@@ -83,7 +83,7 @@ function renderTabs(){$('#tabs').innerHTML=tabs.map(t=>`<a class="${S.tab==t[0]?
 function vToday(){const done=S.checks.filter(x=>x==1).length,miss=S.checks.filter(x=>x==2).length,sc=score();
  const DW=['Yakshanba','Dushanba','Seshanba','Chorshanba','Payshanba','Juma','Shanba'];
  return `<h1>Salom${TGU.first_name?', '+esc(TGU.first_name):''} 👋</h1><div class="sub">${DW[NOW.getDay()]}, ${NOW.getDate()}-${MON[NOW.getMonth()].toLowerCase()}</div><div style="height:12px"></div>
- <div class="card row"><div class="ring" style="--p:${sc}"><div><div class="big">${sc}</div><div class="small">intizom</div></div></div>
+ ${rankNote()}<div class="card row"><div class="ring" style="--p:${sc}"><div><div class="big">${sc}</div><div class="small">intizom</div></div></div>
   <div class="col" style="flex:1"><div class="row"><span class="small">Jurnal seriyasi</span><span class="b">🔥 ${streak()} kun</span></div><div class="row"><span class="small">7 kun rejaga amal</span><span class="b">${planPct()==null?'-':planPct()+'%'}</span></div><div class="row"><span class="small">Jami sdelka</span><span class="b">${mine.length}</span></div></div></div>
  <div class="card"><div class="row" style="margin-bottom:6px"><h2 style="margin:0">☑️ Savdodan oldin</h2><span class="small">✅ ${done} · ❌ ${miss} · jami ${S.rules.length}</span></div>
   ${S.rules.map((r,i)=>`<div class="ck"><span class="t">${esc(r)}</span><div class="yn"><b class="y ${S.checks[i]==1?'on':''}" data-a="chk" data-i="${i}" data-v="1">Qildim</b><b class="n ${S.checks[i]==2?'on':''}" data-a="chk" data-i="${i}" data-v="2">Qilmadim</b></div></div>`).join('')}
@@ -181,7 +181,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-t],[data-a
 else if(a=='jt')S.jt=t.dataset.v;
  
  else if(a=='like')S.liked[t.dataset.k]=!S.liked[t.dataset.k];
- else if(a=='pub'){S.public=!S.public;sv('pub',S.public)}else if(a=='tier'){S.premium=!S.premium}
+ else if(a=='pub'){setPub(!S.public)}else if(a=='tier'){S.premium=!S.premium}
  else if(a=='open')S.sheet=openSheet(t.dataset.v);
  else if(a=='ev'){S.ev[t.dataset.k]=+t.dataset.v;S.ev.err=$('#err')?$('#err').value:'';S.ev.goal=$('#goal')?$('#goal').value:''}
  else if(a=='save'){S.ev.err=$('#err')?$('#err').value:S.ev.err;S.ev.goal=$('#goal')?$('#goal').value:S.ev.goal;if(S.ev.lim==null||S.ev.fol==null){tip('Avval 2 ta savolga javob bering');return}S.done=true;sv('ev',Object.assign({d:TODAY},S.ev))}

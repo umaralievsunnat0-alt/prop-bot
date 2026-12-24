@@ -258,7 +258,10 @@ async function api(op, extra) {
   try { j = await (await fetch(API, { method: 'POST', body: JSON.stringify(Object.assign({ init: initD(), op }, extra)), signal: c.signal })).json() } catch (e) { } finally { clearTimeout(tm) }
   if (!j) throw new Error('Server hozir javob bermayapti. Internetni tekshiring yoki birozdan keyin qayta urining.');
   if (!j.ok) throw new Error(j.err || 'Xato chiqdi. Qayta urining.');
-  S.fd = j; S.fe = ''; S.fts = Date.now(); return j;
+  S.fd = j; S.fe = ''; S.fts = Date.now();
+  if (S.nick != j.nick) { S.nick = j.nick; sv('nick', S.nick) }
+  if (j.joined && S.public == j.anon) { S.public = !j.anon; sv('pub', S.public) }
+  return j;
 }
 /* oyna ochiq yoki matn yozilayotgan bo'lsa, ekranni qayta chizmaymiz */
 function redraw() { if (S.tab == 'team' && S.cm != 'cert' && !S.sheet && !document.querySelector('.sheet')) render() }
@@ -271,9 +274,18 @@ async function loadFeed(force) {
   S.fl = 1; S.fts = Date.now();
   try {
     await api('feed');
-    if (S.fd.joined) { const d = joinD(S.fd.anon), k = syncKey(d); if (ld('synk', '') != k || !S.fd.sent) { await api('join', d); sv('synk', k) } }
+    /* reytingda hamma bor: hali yo'q bo'lsa taxallus bilan qo'shiladi, sdelkalar o'zgargan bo'lsa yangilanadi */
+    const d = joinD(!S.fd.joined || S.fd.anon), k = syncKey(d);
+    if (!S.busy && (!S.fd.joined || !S.fd.sent || ld('synk', '') != k)) { await api('join', d); sv('synk', k) }
   } catch (e) { S.fe = e.message }
   S.fl = 0; redraw();
+}
+/* ilova ochilganda ham yangilaymiz, Jamoa ochilishini kutmaymiz */
+addEventListener('load', async () => { if (initD()) { await loadFeed(1); if (S.fd) S.fts = 0 } });
+/* ism yoki taxallus: bitta sozlama, Profil va Reytingda bir xil ishlaydi */
+function setPub(v) {
+  if (S.fl) return tip('Bir soniya kutib, qayta bosing.');
+  const D = joinD(!v); act('join', D, () => { sv('synk', syncKey(D)); if (S.tab == 'me' && !S.sheet) render() });
 }
 async function act(op, extra, ok) {
   if (S.busy) return; S.busy = 1;
@@ -295,10 +307,13 @@ function vTeam() {
   const body = { rank: vRank, ideas: vIdeas, wall: vWall, cert: vCert }[S.cm] || vRank;
   return `<h1>Jamoa</h1><div class="sub">Reyting, g'oyalar, devor</div><div style="height:8px"></div>${segCm()}${body()}`;
 }
+const RNOTE = "Reytingda hamma qatnashadi. Serverga shu oydagi sdelkalaringizning vaqti, natijasi (R) va riski yuboriladi. Boshqalar taxallusingiz yoki ismingizni, hisob foizingizni va profil bezagingizni ko'radi. Izoh, juftlik va rasm yuborilmaydi.";
+/* Bugun bo'limida bir marta chiqadigan xabar */
+const rankNote = () => ld('rnote', 0) ? '' : `<div class="card"><div class="b">🏆 Endi hamma reytingda</div><div class="small" style="margin:6px 0 10px;line-height:1.55">${RNOTE} Ism yoki taxallusni Jamoa bo'limida tanlaysiz.</div><button class="sm sec" data-a="rnok">Tushunarli</button></div>`;
 function vRank() {
   const F = S.fd, mp = myPct(), n = monthTr().length, min = F ? F.min : 3;
-  const right = !F ? '' : !F.joined ? "Reytingda emassiz" : F.pos ? `${F.pos}-o'rin <span class="small">/ ${F.total}</span>` : n < min ? `yana ${min - n} ta sdelka` : 'Hisoblanmoqda';
-  const btn = !F ? '' : F.joined ? '<button class="sec" data-a="jleave" style="width:100%;margin-top:12px">Reytingdan chiqish</button>' : "<button data-a=\"jopen\" style=\"width:100%;margin-top:12px\">🏆 Reytingga qo'shilish</button>";
+  const right = !F || !F.joined ? '' : F.pos ? `${F.pos}-o'rin <span class="small">/ ${F.total}</span>` : n < min ? `yana ${min - n} ta sdelka` : 'Hisoblanmoqda';
+  const btn = !F ? '' : `<div class="small" style="margin-top:12px">Boshqalarga qanday ko'rinasiz?</div><div class="chips" style="margin-top:6px"><span class="chip ${S.public ? '' : 'on'}" data-a="rname" data-v="0">🕶 ${esc(F.nick)}</span><span class="chip ${S.public ? 'on' : ''}" data-a="rname" data-v="1">👤 ${esc(tgName())}</span></div>`;
   const pos = `<div class="card mypos"><div class="row"><div><div class="small">Bu oydagi hisob foizingiz</div><div class="b" style="font-size:24px;color:${mp >= 0 ? 'var(--ac)' : 'var(--bad)'}">${fmtP(mp)}</div></div><div style="text-align:right"><div class="small">Sizning o'rningiz</div><div class="b" style="color:var(--gold);font-size:15px">${right || '…'}</div></div></div>${btn}</div>`;
   if (!F) return pos + netBox();
   const L = F.board.map(cleanLook), who = e => ({ name: e.n, photo: '', letter: '' });
@@ -308,16 +323,12 @@ function vRank() {
   const podH = top ? `<div class="pod">${[1, 0, 2].map(i => pod(L[i], i)).join('')}</div>` : '';
   const rows = L.slice(top).map((e, i) => `<div class="lr ${e.me ? 'me-row' : ''}" style="--i:${i}">${pcard({ raw: 1, p: e, who: who(e), title: POST_T[i + top], sm: 1, canvas: false, sa: true, tilt: false, lead: `<span class="rk">${i + top + 1}</span>`, trail: sc(e) })}</div>`).join('');
   return `${pos}${L.length ? `<div class="cr">BU OYDAGI HISOB FOIZI</div>${podH}${rows}` : card('🌱', "Bu oy reytingda hali hech kim yo'q. Birinchi bo'ling.")}
-  <div class="small" style="margin:14px 2px;line-height:1.55">Foizlar treyderlarning o'z jurnaliga yozganidan hisoblanadi, haqiqiy hisob tekshirilmagan. Reytingga shu oyda kamida ${min} ta sdelkasi bor treyderlar kiradi.</div>`;
+  <div class="small" style="margin:14px 2px;line-height:1.55">Foizlar treyderlarning o'z jurnaliga yozganidan hisoblanadi, haqiqiy hisob tekshirilmagan. Reytingga shu oyda kamida ${min} ta sdelkasi bor treyderlar chiqadi.<br><br>${RNOTE}</div>`;
 }
 /* serverdan kelgan bezaklar: faqat ro'yxatimizda borlari ko'rsatiladi */
 function cleanLook(e) {
   const sy = SYF.includes(e.sym) || SYP.includes(e.sym) || (isSt(e.sym) && STK.includes(e.sym.slice(3)));
   return Object.assign({}, e, { sym: sy ? e.sym : SYF[0], bd: (e.bd || []).filter(id => BD.some(b => b.id == id)), rk: Math.min(10, Math.max(1, e.rk | 0)), m: +e.m || 0 });
-}
-function joinSheet() {
-  return `<h2>🏆 Reytingga qo'shilish</h2><div class="small" style="line-height:1.6">Boshqalar nomingizni, shu oydagi hisob foizingizni va profil bezagingizni ko'radi. Buning uchun serverga shu oydagi sdelkalarning vaqti, natijasi (R) va riski yuboriladi. Izoh, juftlik va rasm yuborilmaydi. Istalgan payt chiqishingiz mumkin.</div>
-  <div class="grid2" style="margin-top:14px"><button data-a="join" data-v="0">👤 ${esc(tgName())}</button><button data-a="join" data-v="1">🕶 ${esc((S.fd && S.fd.nick) || 'Anonim')}</button></div><button class="sec" data-a="close" style="width:100%;margin-top:10px">Bekor</button>`;
 }
 const stLine = x => x.st == 'pending' ? '<div class="small" style="margin-top:8px">⏳ Admin tekshiradi. Hozircha faqat sizda ko\'rinadi.</div>' : x.st == 'no' ? '<div class="small" style="margin-top:8px">❌ Admin qo\'ymadi. Boshqalarga ko\'rinmaydi.</div>' : '';
 function postCard(x, q) {
@@ -588,9 +599,8 @@ function profClick(a, t) {
   if (a == 'anon') { S.anon = d.v == '1'; sv('anon', S.anon); S.sheet = S._asht == 'i' ? ideaSheet() : wallSheet2(); return 1 }
   if (a == 'rx') { act('react', { id: +d.k, r: d.r }); return 1 }
   if (a == 'refeed') { S.fe = ''; loadFeed(1); return 1 }
-  if (a == 'jopen') { S.sheet = joinSheet(); return 1 }
-  if (a == 'join') { const D = joinD(d.v == '1'); S.sheet = null; act('join', D, () => sv('synk', syncKey(D))); return 1 }
-  if (a == 'jleave') { ask('Reytingdan chiqasizmi?', () => act('leave')); return 1 }
+  if (a == 'rname') { if (S.public != (d.v == '1')) setPub(d.v == '1'); return 1 }
+  if (a == 'rnok') { sv('rnote', 1); return 1 }
   if (a == 'pdel') { ask("Yozuv o'chirilsinmi?", () => act('del', { id: +d.k })); return 1 }
   if (a == 'mod') { act('mod', { id: +d.k, yes: d.v == '1' }); return 1 }
   if (a == 'wnew') { S._asht = 'w'; S.sheet = wallSheet2(); return 1 }
